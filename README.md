@@ -4,7 +4,8 @@ FixLean is a Lean 4 library of convergence results for fixed-point algorithms us
 optimization: inertial, viscosity and bilevel iterations. It starts with the real-sequence lemmas
 that almost every convergence proof for these methods relies on, convergence theorems for the
 inertial Krasnoselskii–Mann, inertial forward–backward and viscosity iterations in finite
-dimension, and an exact-arithmetic duality-gap certificate for LASSO.
+dimension, Theorem 1 of Janngam et al. (2023) on the inertial viscosity algorithm IVMSPA, and an
+exact-arithmetic duality-gap certificate for LASSO.
 Every result is checked by the Lean kernel on top of [mathlib](https://github.com/leanprover-community/mathlib4).
 
 This is an early release (v0.1). Statements are kept close to the published sources so that a
@@ -80,6 +81,10 @@ lake env lean scripts/Axioms.lean
 'FixLean.lasso_gap_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FixLean.ex_exact_minimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FixLean.ex_eps_minimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixLean.saejung_yotkaew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixLean.ivmspa_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixLean.theta_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixLean.fista_seq_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ## License
