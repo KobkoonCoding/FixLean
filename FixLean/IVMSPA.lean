@@ -16,10 +16,13 @@ Algorithm 1 with `Tₙ ≡ T` reads, for `n ≥ 1`,
 
 Differences from the paper, all of them special cases or mild generalisations:
 * finite-dimensional real inner product space `E` and `C = E`;
-* `Tₙ ≡ T` nonexpansive with `Fix T ≠ ∅` (then condition (Z) holds, Remark 1 of the paper);
+* `Tₙ ≡ T` nonexpansive with `Fix T ≠ ∅` (then condition (Z) holds, Remark 1 of the paper).
+  This is a substantial specialisation: the paper's theorem covers a family `{Tₙ}` satisfying
+  condition (Z), which is what its Theorem 2 needs for varying step sizes `cₙ`. The family case,
+  and hence Theorem 2 with varying `cₙ`, is not covered here;
 * `θₙ` is any sequence with `0 ≤ θₙ` and `θₙ ‖xₙ − xₙ₋₁‖ ≤ αₙ τₙ`; the paper's choice
   `θₙ = min{(pₙ − 1)/pₙ₊₁, αₙτₙ/‖xₙ − xₙ₋₁‖}` satisfies this (`theta_spec` below), and this is
-  the only property of `θₙ` used in the proof;
+  the only property of `θₙ` used in the proof (`ivmspa_converges_paper` uses the paper's `θₙ`);
 * `S` is a `k`-contraction with `0 ≤ k < 1` (the paper has `0 < k < 1`).
 -/
 
@@ -155,7 +158,7 @@ theorem ivmspa_converges {T S : E → E} (hT : ∀ x y, ‖T x - T y‖ ≤ ‖x
     induction n with
     | zero => exact le_max_left _ _
     | succ n ih =>
-      show ‖x (n + 2) - q‖ ≤ B
+      change ‖x (n + 2) - q‖ ≤ B
       have hc0 : 0 ≤ 1 - (1 - k) * α n := by linarith [ht1 n]
       have h1 := hxq n
       have h2 := hwq n
@@ -252,7 +255,7 @@ theorem ivmspa_converges {T S : E → E} (hT : ∀ x y, ‖T x - T y‖ ≤ ‖x
     have hdiv : (1 - k) * α n * b n = α n * τ n * K + 2 * (α n * ⟪S q - q, z n - q⟫) := by
       simp only [hb_def]; field_simp
     rw [hdiv]
-    show ‖x (n + 2) - q‖ ^ 2 ≤ _
+    change ‖x (n + 2) - q‖ ^ 2 ≤ _
     linarith
   have hc : Tendsto (fun n => ‖x (n + 1) - q‖ ^ 2) atTop (𝓝 0) := by
     refine saejung_yotkaew (t := fun n => (1 - k) * α n) (b := b) (fun n => sq_nonneg _)
@@ -293,7 +296,6 @@ theorem ivmspa_converges {T S : E → E} (hT : ∀ x y, ‖T x - T y‖ ≤ ‖x
       filter_upwards [hlim _ hδ, (tendsto_order.1 hαQ).2 _ hδ] with i h1 h2
       have h3 := hRbound (φ i)
       have h4 : m * ‖z (φ i) - T (z (φ i))‖ ^ 2 < m * u := by
-        show _ < _
         have : ‖x (φ i + 2) - q‖ ^ 2 = ‖x (φ i + 1 + 1) - q‖ ^ 2 := rfl
         linarith
       exact lt_of_mul_lt_mul_left h4 hm0.le
@@ -333,5 +335,34 @@ theorem ivmspa_converges {T S : E → E} (hT : ∀ x y, ‖T x - T y‖ ≤ ‖x
   have hx1 : Tendsto (fun n => x (n + 1)) atTop (𝓝 q) :=
     tendsto_sub_nhds_zero_iff.1 (tendsto_zero_of_norm_sq hc)
   exact (tendsto_add_atTop_iff_nat 1).1 hx1
+
+/-- **Theorem 1 of Janngam et al. (2023) with the paper's inertial parameter**, finite
+dimension, `Tₙ ≡ T`. Same as `ivmspa_converges`, but `θₙ` is the one of Algorithm 1:
+`p₁ = 1`, `pₙ₊₁ = (1 + √(1 + 4pₙ²))/2`, and `θₙ = (pₙ − 1)/pₙ₊₁` if `xₙ = xₙ₋₁`,
+`θₙ = min{(pₙ − 1)/pₙ₊₁, αₙτₙ/‖xₙ − xₙ₋₁‖}` otherwise. Indices are shifted by one: our
+`p n, θ n, x (n+1), x n` are the paper's `pₙ₊₁, θₙ₊₁, xₙ₊₁, xₙ`. The case split is written
+with `‖x (n+1) - x n‖ = 0`, which is equivalent to `x (n+1) = x n`. -/
+theorem ivmspa_converges_paper {T S : E → E} (hT : ∀ x y, ‖T x - T y‖ ≤ ‖x - y‖)
+    (hFix : ∃ p, T p = p) {k : ℝ} (hk0 : 0 ≤ k) (hk1 : k < 1)
+    (hS : ∀ x y, ‖S x - S y‖ ≤ k * ‖x - y‖)
+    {x y z w : ℕ → E} {p θ α β γ τ : ℕ → ℝ} {a₁ a₂ : ℝ}
+    (ha₁ : 0 < a₁) (hβlo : ∀ n, a₁ ≤ β n) (hβhi : ∀ n, β n ≤ a₂) (ha₂ : a₂ < 1)
+    (hα0 : ∀ n, 0 < α n) (hα1 : ∀ n, α n < 1) (hγ0 : ∀ n, 0 < γ n) (hγ1 : ∀ n, γ n < 1)
+    (hαlim : Tendsto α atTop (𝓝 0)) (hαs : ¬ Summable α)
+    (hτ0 : ∀ n, 0 < τ n) (hτlim : Tendsto τ atTop (𝓝 0))
+    (hp0 : p 0 = 1) (hp : ∀ n, p (n + 1) = (1 + √(1 + 4 * p n ^ 2)) / 2)
+    (hθdef : ∀ n, θ n = if ‖x (n + 1) - x n‖ = 0 then (p n - 1) / p (n + 1)
+      else min ((p n - 1) / p (n + 1)) (α n * τ n / ‖x (n + 1) - x n‖))
+    (hy : ∀ n, y n = x (n + 1) + θ n • (x (n + 1) - x n))
+    (hz : ∀ n, z n = (1 - α n) • y n + α n • S (y n))
+    (hw : ∀ n, w n = (1 - β n) • z n + β n • T (z n))
+    (hx : ∀ n, x (n + 2) = (1 - γ n) • w n + γ n • T (w n)) :
+    ∃ q, T q = q ∧ (∀ p, T p = p → ⟪S q - q, p - q⟫ ≤ 0) ∧ Tendsto x atTop (𝓝 q) := by
+  have hspec : ∀ n, 0 ≤ θ n ∧ θ n * ‖x (n + 1) - x n‖ ≤ α n * τ n := fun n => by
+    rw [hθdef n]
+    exact theta_spec (fista_seq_ge_one hp0 hp n).2
+      (mul_nonneg (hα0 n).le (hτ0 n).le) (norm_nonneg _)
+  exact ivmspa_converges hT hFix hk0 hk1 hS ha₁ hβlo hβhi ha₂ hα0 hα1 hγ0 hγ1 hαlim hαs
+    hτ0 hτlim (fun n => (hspec n).1) (fun n => (hspec n).2) hy hz hw hx
 
 end FixLean

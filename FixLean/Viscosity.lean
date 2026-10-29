@@ -11,7 +11,7 @@ Let `T : E → E` be nonexpansive with a fixed point and `h : E → E` a `k`-con
 The viscosity iteration is `x (n+1) = α n • h (x n) + (1 - α n) • T (x n)`. If `α n ∈ [0, 1]`,
 `α n → 0`, `∑ α n = ∞` and `∑ |α (n+1) - α n| < ∞`, then `x n` converges to the unique fixed
 point `q` of `T` with `⟪h q - q, p - q⟫ ≤ 0` for every fixed point `p` of `T`
-(that is, `q = P_{Fix T} (h q)`).
+(that is, `q = P_{Fix T} (h q)`); uniqueness of such `q` is `viscosity_point_unique`.
 
 Source: H.-K. Xu, *Viscosity approximation methods for nonexpansive mappings*,
 J. Math. Anal. Appl. 298 (2004) 279–291, Theorem 2.2, with condition (iii) in the form
@@ -106,6 +106,33 @@ theorem exists_viscosity_point {K : Set E} (hne : K.Nonempty) (hcl : IsClosed K)
   refine ⟨q, hq ▸ hPK (h q), fun p hp => ?_⟩
   have := hPvi (h q) p hp
   rwa [hq] at this
+
+omit [FiniteDimensional ℝ E] in
+/-- **Uniqueness of the viscosity limit.** If `h` is a `k`-contraction with `k < 1` and both
+`q, q' ∈ K` satisfy `⟪h q - q, p - q⟫ ≤ 0` for all `p ∈ K`, then `q = q'`
+(since `(1 - k) ‖q - q'‖² ≤ 0`). -/
+theorem viscosity_point_unique {K : Set E} {h : E → E} {k : ℝ} (hk1 : k < 1)
+    (hh : ∀ x y, ‖h x - h y‖ ≤ k * ‖x - y‖) {q q' : E} (hq : q ∈ K) (hq' : q' ∈ K)
+    (hvi : ∀ p ∈ K, ⟪h q - q, p - q⟫ ≤ 0) (hvi' : ∀ p ∈ K, ⟪h q' - q', p - q'⟫ ≤ 0) :
+    q = q' := by
+  have h1 := hvi q' hq'
+  have h2 := hvi' q hq
+  have e : ⟪h q - q, q' - q⟫ + ⟪h q' - q', q - q'⟫ =
+      ‖q - q'‖ ^ 2 - ⟪h q - h q', q - q'⟫ := by
+    rw [← real_inner_self_eq_norm_sq]
+    simp only [inner_sub_left, inner_sub_right, real_inner_comm]
+    ring
+  have hcs : ⟪h q - h q', q - q'⟫ ≤ k * ‖q - q'‖ ^ 2 := by
+    calc ⟪h q - h q', q - q'⟫ ≤ ‖h q - h q'‖ * ‖q - q'‖ := real_inner_le_norm _ _
+      _ ≤ k * ‖q - q'‖ * ‖q - q'‖ := mul_le_mul_of_nonneg_right (hh _ _) (norm_nonneg _)
+      _ = k * ‖q - q'‖ ^ 2 := by ring
+  have hsq : (1 - k) * ‖q - q'‖ ^ 2 ≤ 0 := by nlinarith
+  have hz : ‖q - q'‖ ^ 2 ≤ 0 := by
+    by_contra hpos
+    have := mul_pos (by linarith : (0 : ℝ) < 1 - k) (not_le.1 hpos)
+    linarith
+  have : ‖q - q'‖ = 0 := by nlinarith [norm_nonneg (q - q')]
+  exact sub_eq_zero.1 (norm_eq_zero.1 this)
 
 omit [FiniteDimensional ℝ E] in
 /-- `‖a • u + (1 - a) • v‖ ≤ a ‖u‖ + (1 - a) ‖v‖` for `a ∈ [0, 1]`. -/
