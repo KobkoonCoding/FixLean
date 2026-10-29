@@ -22,6 +22,9 @@ reader can compare them line by line.
 | `FixLean.forwardBackward_nonexpansive` | `G` `1/L`-co-coercive, `P` nonexpansive (standing for `prox_{γg}`), `0 ≤ γ ≤ 2/L` ⇒ `P ∘ (I − γG)` nonexpansive | same |
 | `FixLean.inertial_fb_converges` | inertial relaxed forward–backward `xₙ₊₁ = (1 − λₙ)wₙ + λₙP(wₙ − γGwₙ)` under the hypotheses of the two rows above and of `inertial_km_converges` ⇒ `xₙ → q` with `P(q − γGq) = q` | corollary of the row `inertial_km_converges` |
 | `FixLean.viscosity_converges` | finite-dimensional, `T` nonexpansive with `Fix T ≠ ∅`, `h` a `k`-contraction, `xₙ₊₁ = αₙh(xₙ) + (1 − αₙ)Txₙ`, `αₙ ∈ [0,1]`, `αₙ → 0`, `Σαₙ = ∞`, `Σ\|αₙ₊₁ − αₙ\| < ∞` ⇒ `xₙ → q`, where `Tq = q` and `⟪h q − q, p − q⟫ ≤ 0` for all `p ∈ Fix T` | H.-K. Xu, J. Math. Anal. Appl. 298 (2004) 279–291, Thm 2.2 (citation to be verified) |
+| `FixLean.saejung_yotkaew` | `cₙ ≥ 0`, `tₙ ∈ [0,1]`, `Σtₙ = ∞`, `cₙ₊₁ ≤ (1 − tₙ)cₙ + tₙbₙ`, and `limsup b_{nᵢ} ≤ 0` for every subsequence with `liminf (c_{nᵢ+1} − c_{nᵢ}) ≥ 0` ⇒ `cₙ → 0` (also an `ε`–`δ` form, `saejung_yotkaew_eps`) | S. Saejung, P. Yotkaew, Nonlinear Anal. 75 (2012) 724–750 (lemma number to be checked); Lemma 3 in Janngam et al. (2023) |
+| `FixLean.ivmspa_converges` | Theorem 1 of Janngam et al. (2023) for IVMSPA (Algorithm 1) with `Tₙ ≡ T` in finite dimension: `yₙ = xₙ + θₙ(xₙ − xₙ₋₁)`, `zₙ = (1 − αₙ)yₙ + αₙSyₙ`, `wₙ = (1 − βₙ)zₙ + βₙTzₙ`, `xₙ₊₁ = (1 − γₙ)wₙ + γₙTwₙ`, `S` a `k`-contraction, (C1) `0 < a₁ ≤ βₙ ≤ a₂ < 1`, (C2) `αₙ, γₙ ∈ (0,1)`, `αₙ → 0`, `Σαₙ = ∞`, (C3) `τₙ → 0`, and `0 ≤ θₙ`, `θₙ‖xₙ − xₙ₋₁‖ ≤ αₙτₙ` ⇒ `xₙ → ă` with `Tă = ă` and `⟪Să − ă, p − ă⟫ ≤ 0` for all `p ∈ Fix T` (i.e. `ă = P_{Fix T}Să`) | K. Janngam, S. Suantai, Y. J. Cho, A. Kaewkhao, R. Wattanataweekul, Mathematics 11(14) (2023) 3241, Theorem 1, https://doi.org/10.3390/math11143241 |
+| `FixLean.theta_spec`, `FixLean.fista_seq_ge_one` | the paper's `θₙ = min{(pₙ − 1)/pₙ₊₁, αₙτₙ/‖xₙ − xₙ₋₁‖}` with `p₁ = 1`, `pₙ₊₁ = (1 + √(1 + 4pₙ²))/2` satisfies `0 ≤ θₙ` and `θₙ‖xₙ − xₙ₋₁‖ ≤ αₙτₙ` | same paper, Algorithm 1 |
 | `FixLean.lasso_weak_duality` | `\|(Aᵀu)ⱼ\| ≤ μ` for all `j` ⇒ `−⟨u, b⟩ − ½‖u‖² ≤ ½‖Ax − b‖² + μ‖x‖₁` for all `x` | standard Fenchel duality |
 | `FixLean.lasso_gap_certificate` | dual-feasible `u` and `f(x̂) − D(u) ≤ ε` ⇒ `f(x̂) ≤ f(x) + ε` for all `x` | standard |
 | `FixLean.ex_exact_minimizer`, `FixLean.ex_eps_minimizer` | for `A = [[2,1],[1,3]]`, `b = (3,1)`, `μ = 1`: `(6/5, 0)` is an exact minimizer and `(1, 0)` is `1/10`-optimal, both certified with `u = (−3/5, 1/5)` by `norm_num` in exact arithmetic | — |
@@ -29,6 +32,11 @@ reader can compare them line by line.
 Helper results: `exists_tendsto_of_succ_le_add`, `quasiFejer_bound`, `xu_unrolled`,
 `norm_sq_inertial`, `norm_sq_convex_comb`, `inertial_km_step`, `tendsto_zero_of_norm_sq`,
 `forward_step_sq_le`, `convex_fixedPoints`, `isClosed_fixedPoints`, `exists_viscosity_point`.
+
+IVMSPA differs from the paper's Theorem 1 only by specialising (finite dimension, `C = E`,
+`Tₙ ≡ T`, for which the paper's condition (Z) holds by its Remark 1) or by mild generalisation
+(`θₙ` any sequence with the one property the proof uses; `0 ≤ k < 1` instead of `0 < k < 1`).
+`NOTES/statement-audit.md` records a harmless index swap found in the paper's proof.
 
 Notes on the formal statements:
 * Sequences are indexed from `0`, so a recurrence written in a paper with `n − 1, n, n + 1` appears

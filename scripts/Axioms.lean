@@ -15,3 +15,7 @@ depend only on `propext`, `Classical.choice` and `Quot.sound`. -/
 #print axioms FixLean.lasso_gap_certificate
 #print axioms FixLean.ex_exact_minimizer
 #print axioms FixLean.ex_eps_minimizer
+#print axioms FixLean.saejung_yotkaew
+#print axioms FixLean.ivmspa_converges
+#print axioms FixLean.theta_spec
+#print axioms FixLean.fista_seq_ge_one
