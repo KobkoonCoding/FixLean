@@ -6,8 +6,8 @@ that almost every convergence proof for these methods relies on, convergence the
 inertial Krasnoselskii–Mann, inertial forward–backward and viscosity iterations in finite
 dimension, Theorem 1 of Janngam et al. (2023) on the inertial viscosity algorithm IVMSPA in finite
 dimension (for a family `{Tₙ}` under condition (Z), and for `Tₙ ≡ T`), the fixed-step
-finite-dimensional special case of its Theorem 2 on the bilevel version IBiG-MSPA, the finite-dimensional special case (`Tₙ ≡ T`) of Theorem 1 of
-Wattanataweekul–Janngam–Suantai (2023) on the two-step inertial viscosity algorithm MTIVA, the
+finite-dimensional special case of its Theorem 2 on the bilevel version IBiG-MSPA, Theorem 1 of Wattanataweekul–Janngam–Suantai (2023) on the two-step inertial viscosity algorithm
+MTIVA in finite dimension (for a family `{Tₙ}` under condition (Z), and for `Tₙ ≡ T`), the
 finite-dimensional special case (`Tₙ ≡ T`) of Theorem 3.1 of Janngam–Suantai–Wattanataweekul (2025)
 on the two-step inertial algorithm TIMSPA, and a general LASSO weak-duality / duality-gap lemma with a hand-checked 2×2 instance over ℝ
 (verified by `norm_num`; not yet a computable checker for solver output).
@@ -35,6 +35,7 @@ reader can compare them line by line.
 | `FixLean.gradStep_contraction` | `σL/(σ+L)‖x−y‖² + 1/(σ+L)‖∇ωx−∇ωy‖² ≤ ⟪∇ωx−∇ωy, x−y⟫`, `σ, L > 0`, `0 < s ≤ 2/(L+σ)` ⇒ `I − s∇ω` is a contraction with constant `√(1 − 2sσL/(σ+L)) < 1` | Proposition 1 in Janngam et al. (2023), from S. Sabach, S. Shtern, SIAM J. Optim. 27 (2017) 640–660 (lemma number to be checked) |
 | `FixLean.ibigmspa_converges_paper` (general-θ version `ibigmspa_converges`) | Theorem 2 of Janngam et al. (2023) (Algorithm 2, bilevel `min ω` over `argmin (f+g)`) in finite dimension with a fixed step `c ∈ (0, 2/L_f]` and `s ∈ (0, 2/(L+σ)]` (the closed endpoint `s = 2/(L+σ)` generalises the paper's open interval): under (C1)–(C3) and the paper's `θₙ` (`ibigmspa_converges` allows any `θ` with `0 ≤ θₙ`, `θₙ‖xₙ−xₙ₋₁‖ ≤ αₙτₙ`, which covers the paper's `θₙ` via `theta_spec`), `xₙ → ă` with `ă ∈ argmin (f+g)` and `ω(ă) ≤ ω(p)` for all `p ∈ argmin (f+g)`. Assumed, not derived: co-coercivity of `∇f`, nonexpansive `P` for `prox_{cg}`, `Fix (P∘(I−c∇f)) = argmin (f+g)`, and the two first-order inequalities for `ω` | same paper, Theorem 2 |
 | `FixLean.mtiva_converges_paper` (general version `mtiva_converges`) | Theorem 1 of Wattanataweekul–Janngam–Suantai (2023) for the two-step inertial viscosity algorithm MTIVA with `Tₙ ≡ T` in finite dimension: `wₙ = xₙ + ϑₙ(xₙ − xₙ₋₁) + δₙ(xₙ₋₁ − xₙ₋₂)`, `zₙ = (1 − γₙ)Twₙ + γₙF(wₙ)`, `xₙ₊₁ = (1 − βₙ)Twₙ + βₙTzₙ`, `ϑₙ, δₙ` from (13)–(14), `F` a `k`-contraction, (C1) `τₙ/γₙ → 0`, (C2) `0 < ε₁ ≤ βₙ ≤ ε₂ < 1`, (C3) `γₙ ∈ (0,1)`, `γₙ → 0`, `Σγₙ = ∞` ⇒ `xₙ → p̆` with `Tp̆ = p̆` and `⟪Fp̆ − p̆, p − p̆⟫ ≤ 0` for all `p ∈ Fix T`. Start values `x₋₁, x₀, x₁` are `x 0, x 1, x 2` (index shift by one) | R. Wattanataweekul, K. Janngam, S. Suantai, Mathematics 11(16) (2023) 3518, Theorem 1, https://doi.org/10.3390/math11163518 |
+| `FixLean.mtiva_family_converges_paper` (general version `mtiva_family_converges`) | Theorem 1 of Wattanataweekul–Janngam–Suantai (2023) for a **family** `{Tₙ}` of nonexpansive maps in finite dimension with `Γ = ⋂ Fix Tₙ ≠ ∅` and condition (Z) (`ZCondition`), same algorithm and conditions as the MTIVA row | same paper, Theorem 1 |
 | `FixLean.audit_eq19_step_fails` | the step in (19) of that proof, with `δₙ ≤ 0` in place of `\|δₙ\|`, fails in general (statement-audit finding 2) | — |
 | `FixLean.timspa_converges_paper` (general version `timspa_converges`) | Theorem 3.1 (with Lemmas 3.1–3.2) of Janngam–Suantai–Wattanataweekul (2025) for TIMSPA with `Tₙ ≡ T` in finite dimension: `yₙ = (1 − βₙ)xₙ + βₙTxₙ`, `zₙ = (1 − αₙ)yₙ + αₙTyₙ`, `xₙ₊₁ = zₙ + θₙ(zₙ − zₙ₋₁) + δₙ(zₙ₋₁ − zₙ₋₂)` with `θₙ, δₙ` from Step 2, `αₙ ∈ [0,1]` arbitrary, (C1) `Στₙ < ∞`, (C2) `0 < a₁ ≤ βₙ ≤ a₂ < 1` ⇒ `xₙ → x*` with `Tx* = x*`. Start values `z₋₁, z₀, x₁` are `z 0, z 1, x 0` (index shift by one) | K. Janngam, S. Suantai, R. Wattanataweekul, AIMS Mathematics 10(3) (2025) 6209–6232, Theorem 3.1, https://doi.org/10.3934/math.2025283 |
 | `FixLean.lasso_weak_duality` | `\|(Aᵀu)ⱼ\| ≤ μ` for all `j` ⇒ `−⟨u, b⟩ − ½‖u‖² ≤ ½‖Ax − b‖² + μ‖x‖₁` for all `x` | standard Fenchel duality |
@@ -117,6 +118,8 @@ lake env lean scripts/Axioms.lean
 'FixLean.ivmspa_family_converges_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FixLean.zCondition_const' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FixLean.ivmspa_converges'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixLean.mtiva_family_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixLean.mtiva_family_converges_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ## License
