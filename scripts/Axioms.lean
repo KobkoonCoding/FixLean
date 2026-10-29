@@ -7,3 +7,11 @@ depend only on `propext`, `Classical.choice` and `Quot.sound`. -/
 #print axioms FixLean.quasiFejer_converges
 #print axioms FixLean.xu_lemma
 #print axioms FixLean.inertial_km_converges
+#print axioms FixLean.forward_step_averaged
+#print axioms FixLean.forwardBackward_nonexpansive
+#print axioms FixLean.inertial_fb_converges
+#print axioms FixLean.viscosity_converges
+#print axioms FixLean.lasso_weak_duality
+#print axioms FixLean.lasso_gap_certificate
+#print axioms FixLean.ex_exact_minimizer
+#print axioms FixLean.ex_eps_minimizer
