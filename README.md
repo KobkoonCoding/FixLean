@@ -5,9 +5,10 @@ optimization: inertial, viscosity and bilevel iterations. It starts with the rea
 that almost every convergence proof for these methods relies on, convergence theorems for the
 inertial Krasnoselskii–Mann, inertial forward–backward and viscosity iterations in finite
 dimension, finite-dimensional special cases (`Tₙ ≡ T`, fixed step) of Theorems 1 and 2 of
-Janngam et al. (2023) on the inertial viscosity algorithm IVMSPA and its bilevel version IBiG-MSPA, Theorem 1 of Wattanataweekul–Janngam–Suantai (2023) on the two-step
-inertial viscosity algorithm MTIVA (`Tₙ ≡ T`), Theorem 3.1 of Janngam–Suantai–Wattanataweekul (2025)
-on the two-step inertial algorithm TIMSPA (`Tₙ ≡ T`), and a general LASSO weak-duality / duality-gap lemma with a hand-checked 2×2 instance over ℝ
+Janngam et al. (2023) on the inertial viscosity algorithm IVMSPA and its bilevel version IBiG-MSPA, the finite-dimensional special case (`Tₙ ≡ T`) of Theorem 1 of
+Wattanataweekul–Janngam–Suantai (2023) on the two-step inertial viscosity algorithm MTIVA, the
+finite-dimensional special case (`Tₙ ≡ T`) of Theorem 3.1 of Janngam–Suantai–Wattanataweekul (2025)
+on the two-step inertial algorithm TIMSPA, and a general LASSO weak-duality / duality-gap lemma with a hand-checked 2×2 instance over ℝ
 (verified by `norm_num`; not yet a computable checker for solver output).
 Every result is checked by the Lean kernel on top of [mathlib](https://github.com/leanprover-community/mathlib4).
 

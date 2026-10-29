@@ -25,7 +25,10 @@ the source, the location, what was found, and whether it affects the result.
   By (14), `δₙ = max{−ρₙ, −τₙ/‖xₙ₋₁ − xₙ₋₂‖} ≤ 0`, so the triangle inequality gives `|δₙ|` (that is,
   `−δₙ`) in the last term, not `δₙ`. The step as written is not valid in general: in `ℝ` with
   `a = b = 0`, `c = 1`, `ϑ = 0`, `δ = −1` the left side is `1` and the right side is `−1`
-  (Lean: `FixLean.audit_eq19_step_fails`).
+  (Lean: `FixLean.audit_eq19_step_fails`). It also fails on an actual MTIVA run: take
+  `x₁ = x₀ = p̆`, `x₋₁ ≠ x₀` and `τ₁ > 0`. Then `δ₁ = max{−ρ₁, −τ₁/‖x₀ − x₋₁‖} < 0` and
+  `w₁ − p̆ = δ₁(x₀ − x₋₁)`, so the left side `‖w₁ − p̆‖ = |δ₁|‖x₀ − x₋₁‖ > 0`, while the written
+  right side is `0 + ϑ₁·0 + δ₁‖x₀ − x₋₁‖ < 0`.
 - Effect: none on the theorem. With `|δₙ|` the bound becomes
   `‖wₙ − p̆‖ ≤ ‖xₙ − p̆‖ + ϑₙ‖xₙ − xₙ₋₁‖ + |δₙ|‖xₙ₋₁ − xₙ₋₂‖ ≤ ‖xₙ − p̆‖ + 2τₙ`, since
   `|δₙ|‖xₙ₋₁ − xₙ₋₂‖ ≤ τₙ` by (14), and the rest of the proof goes through. `FixLean/MTIVA.lean`
