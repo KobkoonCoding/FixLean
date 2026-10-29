@@ -11,7 +11,8 @@ parts of the increments `[φ (n+1) - φ n]₊` are summable and `φ n` converges
 
 This is the standard lemma used to prove convergence of inertial
 Krasnoselskii–Mann and inertial forward–backward iterations
-(F. Alvarez, H. Attouch, Set-Valued Analysis 9 (2001) 3–11).
+(F. Alvarez, H. Attouch, Set-Valued Anal. 9(1–2) (2001) 3–11, proved inside the proof of
+Thm 2.1).
 -/
 
 open Filter Topology Finset
@@ -39,8 +40,8 @@ lemma pos_incr_rec {φ θ δ : ℕ → ℝ} {θbar : ℝ}
 `∑ [φ (n+1) - φ n]₊ < ∞` and `(φ n)` converges to a real limit.
 
 Source: F. Alvarez, H. Attouch, *An inertial proximal method for maximal monotone operators via
-discretization of a nonlinear oscillator with damping*, Set-Valued Anal. 9 (2001) 3–11
-(the summability argument in the proof of Theorem 2.1). Indices are shifted by one relative to
+discretization of a nonlinear oscillator with damping*, Set-Valued Anal. 9(1–2) (2001) 3–11,
+proved inside the proof of Thm 2.1. Indices are shifted by one relative to
 the paper: our `φ n, φ (n+1), φ (n+2)` are the paper's `φ_{k-1}, φ_k, φ_{k+1}`. -/
 theorem alvarez_attouch {φ θ δ : ℕ → ℝ} {θbar : ℝ}
     (hφ : ∀ n, 0 ≤ φ n) (hδ : ∀ n, 0 ≤ δ n) (hδs : Summable δ)

@@ -14,9 +14,10 @@ fixed point. The inertial Krasnoselskii–Mann iteration is
 Under `0 ≤ α n ≤ ᾱ < 1`, `0 < λ_lo ≤ λ n ≤ λ_hi < 1` and `∑ α n ‖x (n+1) - x n‖² < ∞`,
 the iterates converge to a fixed point of `T`.
 
-Source: P.-E. Maingé, *Convergence theorems for inertial KM-type algorithms*,
-J. Comput. Appl. Math. 219 (2008) 223–236, Theorem 5 (stated there for weak convergence in a
-real Hilbert space; in finite dimension weak and strong convergence coincide).
+Source: Adapted from P.-E. Maingé, *Convergence theorems for inertial KM-type algorithms*,
+J. Comput. Appl. Math. 219(1) (2008) 223–236, Section 3 (weak-convergence theorem for inertial KM
+with a family `(T_k)`; here `T_k ≡ T`, finite dimension, where weak and norm convergence
+coincide; theorem number to be checked against the published paper).
 -/
 
 open Filter Topology
@@ -84,9 +85,11 @@ one fixed point. Let `x : ℕ → E` satisfy
 
 Then `x n` converges to a fixed point of `T`.
 
-Source: P.-E. Maingé, J. Comput. Appl. Math. 219 (2008) 223–236, Theorem 5, specialised to
-finite dimension (where Maingé's weak convergence is norm convergence). Indices are shifted by
-one: our `α n, λ n, x (n+1), x n` are Maingé's `α_{n+1}, λ_{n+1}, x_{n+1}, x_n`. -/
+Source: Adapted from P.-E. Maingé, *Convergence theorems for inertial KM-type algorithms*,
+J. Comput. Appl. Math. 219(1) (2008) 223–236, Section 3 (weak-convergence theorem for inertial KM
+with a family `(T_k)`; here `T_k ≡ T`, finite dimension, where weak and norm convergence
+coincide; theorem number to be checked against the published paper).
+Indices are shifted by one: our `α n, λ n, x (n+1), x n` are Maingé's `α_{n+1}, λ_{n+1}, x_{n+1}, x_n`. -/
 theorem inertial_km_converges {T : E → E} (hT : ∀ x y, ‖T x - T y‖ ≤ ‖x - y‖)
     (hFix : ∃ p, T p = p) {x : ℕ → E} {α lam : ℕ → ℝ} {αbar lo hi : ℝ}
     (hα0 : ∀ n, 0 ≤ α n) (hα : ∀ n, α n ≤ αbar) (hαbar : αbar < 1)

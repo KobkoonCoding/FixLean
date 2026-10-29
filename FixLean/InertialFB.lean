@@ -30,7 +30,7 @@ and assume `T x = P (x - γ G x)` has a fixed point. If
 `w n = x (n+1) + α n • (x (n+1) - x n)`, `0 ≤ α n ≤ ᾱ < 1`, `0 < λ_lo ≤ λ n ≤ λ_hi < 1` and
 `∑ α n ‖x (n+1) - x n‖² < ∞`, then `x n` converges to a fixed point of `T`.
 
-This is a corollary of `inertial_km_converges` (Maingé 2008, Theorem 5) and
+This is a corollary of `inertial_km_converges` (adapted from Maingé 2008, Section 3) and
 `forwardBackward_nonexpansive`. -/
 theorem inertial_fb_converges {G P : E → E} {L γ : ℝ} (hL : 0 < L) (hγ0 : 0 ≤ γ)
     (hγL : γ ≤ 2 / L) (hG : ∀ x y, ‖G x - G y‖ ^ 2 ≤ L * ⟪G x - G y, x - y⟫)
