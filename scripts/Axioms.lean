@@ -19,3 +19,5 @@ depend only on `propext`, `Classical.choice` and `Quot.sound`. -/
 #print axioms FixLean.ivmspa_converges
 #print axioms FixLean.theta_spec
 #print axioms FixLean.fista_seq_ge_one
+#print axioms FixLean.gradStep_contraction
+#print axioms FixLean.ibigmspa_converges

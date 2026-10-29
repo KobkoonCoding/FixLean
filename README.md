@@ -4,7 +4,8 @@ FixLean is a Lean 4 library of convergence results for fixed-point algorithms us
 optimization: inertial, viscosity and bilevel iterations. It starts with the real-sequence lemmas
 that almost every convergence proof for these methods relies on, convergence theorems for the
 inertial Krasnoselskii–Mann, inertial forward–backward and viscosity iterations in finite
-dimension, Theorem 1 of Janngam et al. (2023) on the inertial viscosity algorithm IVMSPA, and an
+dimension, Theorems 1 and 2 of Janngam et al. (2023) on the inertial viscosity algorithm IVMSPA and its
+bilevel version IBiG-MSPA, and an
 exact-arithmetic duality-gap certificate for LASSO.
 Every result is checked by the Lean kernel on top of [mathlib](https://github.com/leanprover-community/mathlib4).
 
@@ -26,6 +27,8 @@ reader can compare them line by line.
 | `FixLean.saejung_yotkaew` | `cₙ ≥ 0`, `tₙ ∈ [0,1]`, `Σtₙ = ∞`, `cₙ₊₁ ≤ (1 − tₙ)cₙ + tₙbₙ`, and `limsup b_{nᵢ} ≤ 0` for every subsequence with `liminf (c_{nᵢ+1} − c_{nᵢ}) ≥ 0` ⇒ `cₙ → 0` (also an `ε`–`δ` form, `saejung_yotkaew_eps`) | S. Saejung, P. Yotkaew, Nonlinear Anal. 75 (2012) 724–750 (lemma number to be checked); Lemma 3 in Janngam et al. (2023) |
 | `FixLean.ivmspa_converges` | Theorem 1 of Janngam et al. (2023) for IVMSPA (Algorithm 1) with `Tₙ ≡ T` in finite dimension: `yₙ = xₙ + θₙ(xₙ − xₙ₋₁)`, `zₙ = (1 − αₙ)yₙ + αₙSyₙ`, `wₙ = (1 − βₙ)zₙ + βₙTzₙ`, `xₙ₊₁ = (1 − γₙ)wₙ + γₙTwₙ`, `S` a `k`-contraction, (C1) `0 < a₁ ≤ βₙ ≤ a₂ < 1`, (C2) `αₙ, γₙ ∈ (0,1)`, `αₙ → 0`, `Σαₙ = ∞`, (C3) `τₙ → 0`, and `0 ≤ θₙ`, `θₙ‖xₙ − xₙ₋₁‖ ≤ αₙτₙ` ⇒ `xₙ → ă` with `Tă = ă` and `⟪Să − ă, p − ă⟫ ≤ 0` for all `p ∈ Fix T` (i.e. `ă = P_{Fix T}Să`) | K. Janngam, S. Suantai, Y. J. Cho, A. Kaewkhao, R. Wattanataweekul, Mathematics 11(14) (2023) 3241, Theorem 1, https://doi.org/10.3390/math11143241 |
 | `FixLean.theta_spec`, `FixLean.fista_seq_ge_one` | the paper's `θₙ = min{(pₙ − 1)/pₙ₊₁, αₙτₙ/‖xₙ − xₙ₋₁‖}` with `p₁ = 1`, `pₙ₊₁ = (1 + √(1 + 4pₙ²))/2` satisfies `0 ≤ θₙ` and `θₙ‖xₙ − xₙ₋₁‖ ≤ αₙτₙ` | same paper, Algorithm 1 |
+| `FixLean.gradStep_contraction` | `σL/(σ+L)‖x−y‖² + 1/(σ+L)‖∇ωx−∇ωy‖² ≤ ⟪∇ωx−∇ωy, x−y⟫`, `σ, L > 0`, `0 < s ≤ 2/(L+σ)` ⇒ `I − s∇ω` is a contraction with constant `√(1 − 2sσL/(σ+L)) < 1` | Proposition 1 in Janngam et al. (2023), from S. Sabach, S. Shtern, SIAM J. Optim. 27 (2017) 640–660 (lemma number to be checked) |
+| `FixLean.ibigmspa_converges` | Theorem 2 of Janngam et al. (2023) (Algorithm 2, bilevel `min ω` over `argmin (f+g)`) in finite dimension with a fixed step `c ∈ (0, 2/L_f]`: under (C1)–(C3) and the θ condition, `xₙ → ă` with `ă ∈ argmin (f+g)` and `ω(ă) ≤ ω(p)` for all `p ∈ argmin (f+g)`. Assumed, not derived: co-coercivity of `∇f`, nonexpansive `P` for `prox_{cg}`, `Fix (P∘(I−c∇f)) = argmin (f+g)`, and the two first-order inequalities for `ω` | same paper, Theorem 2 |
 | `FixLean.lasso_weak_duality` | `\|(Aᵀu)ⱼ\| ≤ μ` for all `j` ⇒ `−⟨u, b⟩ − ½‖u‖² ≤ ½‖Ax − b‖² + μ‖x‖₁` for all `x` | standard Fenchel duality |
 | `FixLean.lasso_gap_certificate` | dual-feasible `u` and `f(x̂) − D(u) ≤ ε` ⇒ `f(x̂) ≤ f(x) + ε` for all `x` | standard |
 | `FixLean.ex_exact_minimizer`, `FixLean.ex_eps_minimizer` | for `A = [[2,1],[1,3]]`, `b = (3,1)`, `μ = 1`: `(6/5, 0)` is an exact minimizer and `(1, 0)` is `1/10`-optimal, both certified with `u = (−3/5, 1/5)` by `norm_num` in exact arithmetic | — |
@@ -85,6 +88,8 @@ lake env lean scripts/Axioms.lean
 'FixLean.ivmspa_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FixLean.theta_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FixLean.fista_seq_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixLean.gradStep_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixLean.ibigmspa_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ## License
