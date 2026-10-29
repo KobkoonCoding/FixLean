@@ -7,3 +7,4 @@ import FixLean.InertialFB
 import FixLean.Viscosity
 import FixLean.LassoCertificate
 import FixLean.SaejungYotkaew
+import FixLean.IVMSPA
