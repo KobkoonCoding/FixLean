@@ -41,8 +41,9 @@ private lemma norm_comb_le₃ (u v : E) {a : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1
   rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg ha0,
     abs_of_nonneg (by linarith : 0 ≤ 1 - a)]
 
-/-- **Lemma 3.1 (i)** of the paper (with `Tₙ ≡ T`): for every fixed point `p`,
-`‖x (n+1) − p‖ ≤ ‖x n − p‖ + 2 τ n`. Also returns the intermediate bounds (3.1), (3.2). -/
+/-- (3.1) and the bound behind Lemma 3.1 (i) of the paper (with `Tₙ ≡ T`): for every fixed point
+`p`, `‖y n − p‖ ≤ ‖x n − p‖` and `‖x (n+1) − p‖ ≤ ‖y n − p‖ + 2 τ n`, hence
+`‖x (n+1) − p‖ ≤ ‖x n − p‖ + 2 τ n`. -/
 lemma timspa_step {T : E → E} (hT : ∀ x y, ‖T x - T y‖ ≤ ‖x - y‖) {p : E} (hp : T p = p)
     {x y z : ℕ → E} {θ δ α β τ : ℕ → ℝ}
     (hα0 : ∀ n, 0 ≤ α n) (hα1 : ∀ n, α n ≤ 1) (hβ0 : ∀ n, 0 ≤ β n) (hβ1 : ∀ n, β n ≤ 1)

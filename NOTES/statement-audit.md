@@ -44,7 +44,7 @@ the source, the location, what was found, and whether it affects the result.
 - Location: last step of the proof of Lemma 3.2 (p. 6216), "So, we get from (C3), (3.5), (3.6)
   and (3.10) that lim ‖Tₙxₙ − xₙ‖ = 0".
 - Finding (confirmed, typo-level): only conditions (C1) and (C2) are stated (p. 6214). The step
-  uses the lower bound `βₙ(1 − βₙ) ≥ a₁(1 − a₂) > 0`, which comes from (C2). The label "(C3)"
+  needs a positive lower bound on `βₙ(1 − βₙ)`, e.g. `a₁(1 − a₂)`, which follows from (C2). The label "(C3)"
   appears to be a mislabel of "(C2)".
 - Effect: none on the result. `FixLean/TIMSPA.lean` uses (C2) at this step (`h35`, `hbm`).
 - Found by: the supervisor session (flagged as possible); confirmed against the PDF during
