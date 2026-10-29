@@ -8,8 +8,9 @@ Viscosity Algorithm for Bilevel Optimization Problems Applied to Classification 
 Mathematics 11(14) (2023) 3241, https://doi.org/10.3390/math11143241, Theorem 1.
 
 This file removes the restriction `Tₙ ≡ T` of `FixLean/IVMSPA.lean`: `T : ℕ → E → E` is a family
-of nonexpansive maps with `Γ := ⋂ₙ Fix Tₙ ≠ ∅` satisfying **condition (Z)** of the paper, stated
-literally for a finite-dimensional space (where weak and norm cluster points coincide):
+of nonexpansive maps with `Γ := ⋂ₙ Fix Tₙ ≠ ∅` satisfying **condition (Z)** of the paper
+in its finite-dimensional form (norm cluster points; the paper uses weak cluster points, which
+coincide with norm cluster points in finite dimension):
 for every bounded sequence `u` with `‖uₙ − Tₙ uₙ‖ → 0`, every cluster point of `u` lies in `Γ`.
 
 The proof applies (Z) only to full sequences, as the paper's condition is stated: along the

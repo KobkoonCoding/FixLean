@@ -11,13 +11,16 @@ real inner product space (finite dimension is not needed here).
 * `zCondition_of_NST`: the `Tₙ ≡ T`-type part of Remark 1 of Janngam et al. (2023): if `T` is
   nonexpansive, `Fix T ⊆ ⋂ₙ Fix Tₙ`, and `{Tₙ}` satisfies the NST-condition (I) with respect to
   `T` (bounded `u` and `uₙ − Tₙ uₙ → 0` imply `uₙ − T uₙ → 0`), then (Z) holds.
-* `zCondition_relaxed`: `Tₙ = (1 − λₙ) I + λₙ T` with `0 < λ ≤ λₙ ≤ 1` (a genuinely non-constant
-  family) satisfies (Z).
+* `zCondition_relaxed`: `Tₙ = (1 − λₙ) I + λₙ T` with `λₙ ≥ λ > 0` (a genuinely non-constant
+  family) satisfies (Z). `λₙ ≤ 1` is only needed for nonexpansiveness (`relaxed_nonexpansive`)
+  when plugging the family into the family theorems.
 * `zCondition_proxGrad`: `Tₙ = P ∘ (I − cₙ G)` with a **fixed** nonexpansive `P`, `G`
-  co-coercive with constant `1/L`, and `cₙ → c ∈ (0, 2/L]`, satisfies (Z) provided
+  co-coercive with constant `1/L`, and `cₙ → c ∈ [0, 2/L]`, satisfies (Z) provided
   `Fix T ⊆ ⋂ₙ Fix Tₙ` for `T = P ∘ (I − c G)`. A fixed `P` stands in for `prox_{cₙ g}`, and the
-  fixed-point inclusion is a hypothesis: the paper's prox-gradient family with varying
-  `prox_{cₙ g}` (its Lemma 1) is not formalized.
+  fixed-point inclusion is a hypothesis (it holds automatically for `c, cₙ > 0` when `P = P_C`,
+  i.e. projected gradient). The family theorems need `cₙ ∈ [0, 2/L]` separately, for
+  nonexpansiveness of each `Tₙ`. The paper's prox-gradient family with varying `prox_{cₙ g}`
+  (its Lemma 1) is not formalized.
 -/
 
 open Filter Topology
@@ -68,8 +71,9 @@ lemma relaxed_nonexpansive {T : E → E} (hT : ∀ x y, ‖T x - T y‖ ≤ ‖x
   linarith
 
 /-- **A non-constant instance of (Z): relaxations.** If `T` is nonexpansive and
-`0 < λ ≤ λₙ ≤ 1`, the family `Tₙ = (1 − λₙ) I + λₙ T` satisfies condition (Z) (and
-`⋂ₙ Fix Tₙ = Fix T` by `relaxed_fixed_iff`). -/
+`λₙ ≥ λ > 0`, the family `Tₙ = (1 − λₙ) I + λₙ T` satisfies condition (Z) (and
+`⋂ₙ Fix Tₙ = Fix T` by `relaxed_fixed_iff`). `λₙ ≤ 1` is only needed for nonexpansiveness
+(`relaxed_nonexpansive`) when plugging the family into the family theorems. -/
 theorem zCondition_relaxed {T : E → E} (hT : ∀ x y, ‖T x - T y‖ ≤ ‖x - y‖)
     {lam : ℕ → ℝ} {l : ℝ} (hl : 0 < l) (hlo : ∀ n, l ≤ lam n) :
     ZCondition (fun n x => (1 - lam n) • x + lam n • T x) := by

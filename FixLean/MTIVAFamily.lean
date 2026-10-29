@@ -9,8 +9,9 @@ Algorithm for Bilevel Optimization Problems Applied to Image Recovery*, Mathemat
 (2023) 3518, https://doi.org/10.3390/math11163518, Algorithm 1 (MTIVA) and Theorem 1.
 
 This file removes the restriction `Tₙ ≡ T` of `FixLean/MTIVA.lean`: `T : ℕ → E → E` is a family
-of nonexpansive maps with `Γ := ⋂ₙ Fix Tₙ ≠ ∅` satisfying condition (Z) (`ZCondition`, stated
-literally in finite dimension as in `FixLean/IVMSPAFamily.lean`). As there, (Z) is applied only
+of nonexpansive maps with `Γ := ⋂ₙ Fix Tₙ ≠ ∅` satisfying condition (Z) (`ZCondition`, in its
+finite-dimensional form with norm cluster points, as in `FixLean/IVMSPAFamily.lean`; the paper
+uses weak cluster points). As there, (Z) is applied only
 to full sequences: `z ∘ φ` is extended by `q ∈ Γ` off the range of `φ`.
 
 Index shift as in `mtiva_converges` (our step `n` is the paper's step `n + 1`, and our `Tₙ` is

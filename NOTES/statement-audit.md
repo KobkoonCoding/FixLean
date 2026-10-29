@@ -1,5 +1,8 @@
 # Statement audit
 
+K. Janngam and S. Suantai, authors of this repository, are co-authors of all three audited
+papers; this is a self-audit.
+
 Findings from checking published statements and proofs while formalizing them. Each entry gives
 the source, the location, what was found, and whether it affects the result.
 
@@ -12,8 +15,9 @@ the source, the location, what was found, and whether it affects the result.
 - Finding: it writes `‖xₙ₊₁ − ă‖ ≤ γₙ‖wₙ − ă‖ + (1 − γₙ)‖Tₙwₙ − ă‖`, with `γₙ` and `1 − γₙ`
   swapped relative to Algorithm 1 (`xₙ₊₁ = (1 − γₙ)wₙ + γₙTₙwₙ`).
 - Effect: none. Both versions give `‖xₙ₊₁ − ă‖ ≤ ‖wₙ − ă‖` because `Tₙ` is nonexpansive and
-  `ă ∈ Fix Tₙ`. The Lean proof (`FixLean/IVMSPA.lean`) uses the order of Algorithm 1.
-- Found by: the supervisor session, while reading the paper for formalization (30 Oct 2026).
+  `ă ∈ Fix Tₙ`. The Lean proofs (`FixLean/IVMSPA.lean`, `FixLean/IVMSPAFamily.lean`) use the order of
+  Algorithm 1.
+- Found by: statement review (not yet independently checked), while reading the paper for formalization (30 Oct 2026).
 
 ## 2. Wattanataweekul–Janngam–Suantai (2023), proof of Theorem 1, inequality (19)
 
@@ -32,8 +36,9 @@ the source, the location, what was found, and whether it affects the result.
 - Effect: none on the theorem. With `|δₙ|` the bound becomes
   `‖wₙ − p̆‖ ≤ ‖xₙ − p̆‖ + ϑₙ‖xₙ − xₙ₋₁‖ + |δₙ|‖xₙ₋₁ − xₙ₋₂‖ ≤ ‖xₙ − p̆‖ + 2τₙ`, since
   `|δₙ|‖xₙ₋₁ − xₙ₋₂‖ ≤ τₙ` by (14), and the rest of the proof goes through. `FixLean/MTIVA.lean`
-  proves Theorem 1 (finite dimension, `Tₙ ≡ T`) along this corrected route.
-- Found by: the supervisor session (flagged as possible); confirmed during formalization
+  proves Theorem 1 (finite dimension, `Tₙ ≡ T`) along this corrected route, and
+  `FixLean/MTIVAFamily.lean` does the same for a family `{Tₙ}` under condition (Z).
+- Found by: statement review (not yet independently checked) (flagged as possible); confirmed during formalization
   (30 Oct 2026).
 
 ## 3. Janngam–Suantai–Wattanataweekul (2025), proof of Lemma 3.2
@@ -47,7 +52,7 @@ the source, the location, what was found, and whether it affects the result.
   needs a positive lower bound on `βₙ(1 − βₙ)`, e.g. `a₁(1 − a₂)`, which follows from (C2). The label "(C3)"
   appears to be a mislabel of "(C2)".
 - Effect: none on the result. `FixLean/TIMSPA.lean` uses (C2) at this step (`h35`, `hbm`).
-- Found by: the supervisor session (flagged as possible); confirmed against the PDF during
+- Found by: statement review (not yet independently checked) (flagged as possible); confirmed against the PDF during
   formalization (30 Oct 2026).
 
 ## 4. Janngam–Suantai–Wattanataweekul (2025), Remark 3.2
@@ -59,5 +64,5 @@ the source, the location, what was found, and whether it affects the result.
   (bounds on `βₙ`). The label "(C2)" appears to be a mislabel of "(C1)".
 - Effect: none. Remark 3.2 is a comment on the convergence rate and is not used in Theorem 3.1;
   it is not formalized.
-- Found by: the supervisor session (flagged as possible); confirmed against the PDF during
+- Found by: statement review (not yet independently checked) (flagged as possible); confirmed against the PDF during
   formalization (30 Oct 2026).
