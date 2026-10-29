@@ -9,7 +9,7 @@ If `limsup b (n_i) ≤ 0` for every subsequence `(n_i)` with `liminf (c (n_i + 1
 then `c n → 0`.
 
 Source: S. Saejung, P. Yotkaew, *Approximation of zeros of inverse strongly monotone operators
-in Banach spaces*, Nonlinear Anal. 75 (2012) 724–750 (lemma number to be checked); quoted as
+in Banach spaces*, Nonlinear Anal. 75 (2012) 742–750, Lemma 2.6 (to be checked); quoted as
 Lemma 3 in K. Janngam et al., Mathematics 11(14) (2023) 3241.
 
 `saejung_yotkaew_eps` is a version with an `ε`–`δ` hypothesis that is convenient to verify;

@@ -6,7 +6,8 @@ that almost every convergence proof for these methods relies on, convergence the
 inertial Krasnoselskii–Mann, inertial forward–backward and viscosity iterations in finite
 dimension, Theorems 1 and 2 of Janngam et al. (2023) on the inertial viscosity algorithm IVMSPA and its
 bilevel version IBiG-MSPA, and an
-exact-arithmetic duality-gap certificate for LASSO.
+general LASSO weak-duality / duality-gap lemma with a hand-checked 2×2 instance over ℝ
+(verified by `norm_num`; not yet a computable checker for solver output).
 Every result is checked by the Lean kernel on top of [mathlib](https://github.com/leanprover-community/mathlib4).
 
 This is an early release (v0.1). Statements are kept close to the published sources so that a
@@ -23,9 +24,9 @@ reader can compare them line by line.
 | `FixLean.forward_step_averaged` | `G` `1/L`-co-coercive, `0 < γ < 2/L` ⇒ `I − γG = (1 − a)I + aN` with `a = γL/2 ∈ (0,1)` and `N` nonexpansive | Bauschke–Combettes, *Convex Analysis and Monotone Operator Theory*, 2nd ed. (2017), Prop. 4.39 (citation to be verified) |
 | `FixLean.forwardBackward_nonexpansive` | `G` `1/L`-co-coercive, `P` nonexpansive (standing for `prox_{γg}`), `0 ≤ γ ≤ 2/L` ⇒ `P ∘ (I − γG)` nonexpansive | same |
 | `FixLean.inertial_fb_converges` | inertial relaxed forward–backward `xₙ₊₁ = (1 − λₙ)wₙ + λₙP(wₙ − γGwₙ)` under the hypotheses of the two rows above and of `inertial_km_converges` ⇒ `xₙ → q` with `P(q − γGq) = q` | corollary of the row `inertial_km_converges` |
-| `FixLean.viscosity_converges` | finite-dimensional, `T` nonexpansive with `Fix T ≠ ∅`, `h` a `k`-contraction, `xₙ₊₁ = αₙh(xₙ) + (1 − αₙ)Txₙ`, `αₙ ∈ [0,1]`, `αₙ → 0`, `Σαₙ = ∞`, `Σ\|αₙ₊₁ − αₙ\| < ∞` ⇒ `xₙ → q`, where `Tq = q` and `⟪h q − q, p − q⟫ ≤ 0` for all `p ∈ Fix T` | H.-K. Xu, J. Math. Anal. Appl. 298 (2004) 279–291, Thm 2.2 (citation to be verified) |
-| `FixLean.saejung_yotkaew` | `cₙ ≥ 0`, `tₙ ∈ [0,1]`, `Σtₙ = ∞`, `cₙ₊₁ ≤ (1 − tₙ)cₙ + tₙbₙ`, and `limsup b_{nᵢ} ≤ 0` for every subsequence with `liminf (c_{nᵢ+1} − c_{nᵢ}) ≥ 0` ⇒ `cₙ → 0` (also an `ε`–`δ` form, `saejung_yotkaew_eps`) | S. Saejung, P. Yotkaew, Nonlinear Anal. 75 (2012) 724–750 (lemma number to be checked); Lemma 3 in Janngam et al. (2023) |
-| `FixLean.ivmspa_converges` | Theorem 1 of Janngam et al. (2023) for IVMSPA (Algorithm 1) with `Tₙ ≡ T` in finite dimension: `yₙ = xₙ + θₙ(xₙ − xₙ₋₁)`, `zₙ = (1 − αₙ)yₙ + αₙSyₙ`, `wₙ = (1 − βₙ)zₙ + βₙTzₙ`, `xₙ₊₁ = (1 − γₙ)wₙ + γₙTwₙ`, `S` a `k`-contraction, (C1) `0 < a₁ ≤ βₙ ≤ a₂ < 1`, (C2) `αₙ, γₙ ∈ (0,1)`, `αₙ → 0`, `Σαₙ = ∞`, (C3) `τₙ → 0`, and `0 ≤ θₙ`, `θₙ‖xₙ − xₙ₋₁‖ ≤ αₙτₙ` ⇒ `xₙ → ă` with `Tă = ă` and `⟪Să − ă, p − ă⟫ ≤ 0` for all `p ∈ Fix T` (i.e. `ă = P_{Fix T}Să`) | K. Janngam, S. Suantai, Y. J. Cho, A. Kaewkhao, R. Wattanataweekul, Mathematics 11(14) (2023) 3241, Theorem 1, https://doi.org/10.3390/math11143241 |
+| `FixLean.viscosity_converges` | finite-dimensional, `T` nonexpansive with `Fix T ≠ ∅`, `h` a `k`-contraction, `xₙ₊₁ = αₙh(xₙ) + (1 − αₙ)Txₙ`, `αₙ ∈ [0,1]`, `αₙ → 0`, `Σαₙ = ∞`, `Σ\|αₙ₊₁ − αₙ\| < ∞` ⇒ `xₙ → q`, where `Tq = q` and `⟪h q − q, p − q⟫ ≤ 0` for all `p ∈ Fix T` (unique by `viscosity_point_unique`) | H.-K. Xu, J. Math. Anal. Appl. 298 (2004) 279–291, Thm 2.2 (citation to be verified) |
+| `FixLean.saejung_yotkaew` | `cₙ ≥ 0`, `tₙ ∈ [0,1]`, `Σtₙ = ∞`, `cₙ₊₁ ≤ (1 − tₙ)cₙ + tₙbₙ`, and `limsup b_{nᵢ} ≤ 0` for every subsequence with `liminf (c_{nᵢ+1} − c_{nᵢ}) ≥ 0` ⇒ `cₙ → 0` (also an `ε`–`δ` form, `saejung_yotkaew_eps`) | S. Saejung, P. Yotkaew, Nonlinear Anal. 75 (2012) 742–750, Lemma 2.6 (to be checked); Lemma 3 in Janngam et al. (2023) |
+| `FixLean.ivmspa_converges_paper` (general-θ version `ivmspa_converges`) | Theorem 1 of Janngam et al. (2023) for IVMSPA (Algorithm 1) with `Tₙ ≡ T` in finite dimension: `yₙ = xₙ + θₙ(xₙ − xₙ₋₁)`, `zₙ = (1 − αₙ)yₙ + αₙSyₙ`, `wₙ = (1 − βₙ)zₙ + βₙTzₙ`, `xₙ₊₁ = (1 − γₙ)wₙ + γₙTwₙ`, `S` a `k`-contraction, (C1) `0 < a₁ ≤ βₙ ≤ a₂ < 1`, (C2) `αₙ, γₙ ∈ (0,1)`, `αₙ → 0`, `Σαₙ = ∞`, (C3) `τₙ → 0`, and the paper's `θₙ = min{(pₙ − 1)/pₙ₊₁, αₙτₙ/‖xₙ − xₙ₋₁‖}` (`ivmspa_converges` only needs `0 ≤ θₙ`, `θₙ‖xₙ − xₙ₋₁‖ ≤ αₙτₙ`) ⇒ `xₙ → ă` with `Tă = ă` and `⟪Să − ă, p − ă⟫ ≤ 0` for all `p ∈ Fix T` (i.e. `ă = P_{Fix T}Să`) | K. Janngam, S. Suantai, Y. J. Cho, A. Kaewkhao, R. Wattanataweekul, Mathematics 11(14) (2023) 3241, Theorem 1, https://doi.org/10.3390/math11143241 |
 | `FixLean.theta_spec`, `FixLean.fista_seq_ge_one` | the paper's `θₙ = min{(pₙ − 1)/pₙ₊₁, αₙτₙ/‖xₙ − xₙ₋₁‖}` with `p₁ = 1`, `pₙ₊₁ = (1 + √(1 + 4pₙ²))/2` satisfies `0 ≤ θₙ` and `θₙ‖xₙ − xₙ₋₁‖ ≤ αₙτₙ` | same paper, Algorithm 1 |
 | `FixLean.gradStep_contraction` | `σL/(σ+L)‖x−y‖² + 1/(σ+L)‖∇ωx−∇ωy‖² ≤ ⟪∇ωx−∇ωy, x−y⟫`, `σ, L > 0`, `0 < s ≤ 2/(L+σ)` ⇒ `I − s∇ω` is a contraction with constant `√(1 − 2sσL/(σ+L)) < 1` | Proposition 1 in Janngam et al. (2023), from S. Sabach, S. Shtern, SIAM J. Optim. 27 (2017) 640–660 (lemma number to be checked) |
 | `FixLean.ibigmspa_converges` | Theorem 2 of Janngam et al. (2023) (Algorithm 2, bilevel `min ω` over `argmin (f+g)`) in finite dimension with a fixed step `c ∈ (0, 2/L_f]`: under (C1)–(C3) and the θ condition, `xₙ → ă` with `ă ∈ argmin (f+g)` and `ω(ă) ≤ ω(p)` for all `p ∈ argmin (f+g)`. Assumed, not derived: co-coercivity of `∇f`, nonexpansive `P` for `prox_{cg}`, `Fix (P∘(I−c∇f)) = argmin (f+g)`, and the two first-order inequalities for `ω` | same paper, Theorem 2 |
@@ -37,9 +38,11 @@ Helper results: `exists_tendsto_of_succ_le_add`, `quasiFejer_bound`, `xu_unrolle
 `norm_sq_inertial`, `norm_sq_convex_comb`, `inertial_km_step`, `tendsto_zero_of_norm_sq`,
 `forward_step_sq_le`, `convex_fixedPoints`, `isClosed_fixedPoints`, `exists_viscosity_point`.
 
-IVMSPA differs from the paper's Theorem 1 only by specialising (finite dimension, `C = E`,
-`Tₙ ≡ T`, for which the paper's condition (Z) holds by its Remark 1) or by mild generalisation
-(`θₙ` any sequence with the one property the proof uses; `0 ≤ k < 1` instead of `0 < k < 1`).
+IVMSPA differs from the paper's Theorem 1 by specialising (finite dimension, `C = E`, `Tₙ ≡ T`)
+or by mild generalisation (`0 ≤ k < 1` instead of `0 < k < 1`; `ivmspa_converges` allows any
+`θₙ` with the one property the proof uses). `Tₙ ≡ T` is a substantial specialisation: the paper
+covers a family `{Tₙ}` under condition (Z). Theorem 2 is formalized only with a fixed step `c`;
+the paper's varying `cₙ` (a genuine family `Tₙ`) is not covered.
 `NOTES/statement-audit.md` records a harmless index swap found in the paper's proof.
 
 Notes on the formal statements:
@@ -55,6 +58,8 @@ Notes on the formal statements:
   results therefore take the gradient as a map `G` assumed `1/L`-co-coercive
   (`‖G x − G y‖² ≤ L⟪G x − G y, x − y⟫`) and the prox step as a nonexpansive map `P`. That fixed
   points of `P ∘ (I − γG)` are minimizers of `f + g` is not formalized yet.
+* The LASSO file is a general weak-duality / gap lemma plus a hand-checked 2×2 instance over `ℝ`
+  via `norm_num`. It is not yet a computable checker for solver output.
 
 ## Build
 
@@ -90,6 +95,8 @@ lake env lean scripts/Axioms.lean
 'FixLean.fista_seq_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FixLean.gradStep_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FixLean.ibigmspa_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixLean.ivmspa_converges_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixLean.viscosity_point_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ## License

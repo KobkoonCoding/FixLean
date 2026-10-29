@@ -18,8 +18,9 @@ value `D(u) = -⟨u, b⟩ - ½ ‖u‖²` is a lower bound on `f` (weak duality)
 with `f(x̂) - D(u) ≤ ε` certifies that `x̂` is `ε`-optimal, and this can be checked in exact
 rational arithmetic.
 
-The final section checks such a certificate for a 2×2 instance with `norm_num`, without any
-floating-point computation.
+Scope: this file is a general weak-duality / duality-gap lemma together with a hand-checked 2×2
+instance over `ℝ`, verified by `simp`/`norm_num` in exact arithmetic. It is not yet a computable
+checker for solver output.
 -/
 
 open Finset

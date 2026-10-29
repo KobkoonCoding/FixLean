@@ -30,6 +30,10 @@ and assume `T x = P (x - γ G x)` has a fixed point. If
 `w n = x (n+1) + α n • (x (n+1) - x n)`, `0 ≤ α n ≤ ᾱ < 1`, `0 < λ_lo ≤ λ n ≤ λ_hi < 1` and
 `∑ α n ‖x (n+1) - x n‖² < ∞`, then `x n` converges to a fixed point of `T`.
 
+The summability condition `∑ α n ‖x (n+1) - x n‖² < ∞` involves the iterates; in practice it is
+enforced by choosing `α n` online from the iterates, e.g. `α n ≤ ε n / ‖x (n+1) - x n‖²` with
+`∑ ε n < ∞`.
+
 This is a corollary of `inertial_km_converges` (adapted from Maingé 2008, Section 3) and
 `forwardBackward_nonexpansive`. -/
 theorem inertial_fb_converges {G P : E → E} {L γ : ℝ} (hL : 0 < L) (hγ0 : 0 ≤ γ)
