@@ -13,3 +13,4 @@ import FixLean.MTIVA
 import FixLean.TIMSPA
 import FixLean.IVMSPAFamily
 import FixLean.MTIVAFamily
+import FixLean.ZInstances

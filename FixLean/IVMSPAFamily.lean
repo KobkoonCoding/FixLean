@@ -16,8 +16,11 @@ The proof applies (Z) only to full sequences, as the paper's condition is stated
 subsequence `φ` produced by the Saejung–Yotkaew lemma, `z ∘ φ` is extended to a full sequence by
 the value `q ∈ Γ` off the range of `φ` (where `q − Tₙ q = 0`).
 
-`zCondition_const` shows that (Z) holds for `Tₙ ≡ T` (the paper's Remark 1), and
+`zCondition_const` shows that (Z) holds for `Tₙ ≡ T` (the `Tₙ ≡ T` case of Remark 1), and
 `ivmspa_converges'` recovers `ivmspa_converges` from the family theorem.
+
+Further instances of (Z) are in `FixLean/ZInstances.lean`; the prox-gradient family with
+varying `prox_{cₙ g}` and `cₙ → c` (the paper's Lemma 1) is not formalized.
 
 Remaining differences from the paper: finite dimension and `C = E`; `θₙ` any sequence with
 `0 ≤ θₙ`, `θₙ ‖xₙ − xₙ₋₁‖ ≤ αₙτₙ` (the paper's `θₙ` in `ivmspa_family_converges_paper`);
@@ -46,7 +49,7 @@ def ZCondition (T : ℕ → E → E) : Prop :=
     ∀ p, MapClusterPt p atTop u → ∀ m, T m p = p
 
 omit [InnerProductSpace ℝ E] in
-/-- **Remark 1 of the paper:** a constant family `Tₙ ≡ T` of a nonexpansive map satisfies
+/-- **The `Tₙ ≡ T` case of Remark 1 of the paper:** a constant family `Tₙ ≡ T` of a nonexpansive map satisfies
 condition (Z). -/
 theorem zCondition_const {T : E → E} (hT : ∀ x y, ‖T x - T y‖ ≤ ‖x - y‖) :
     ZCondition (fun _ => T) := by

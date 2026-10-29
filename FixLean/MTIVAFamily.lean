@@ -436,4 +436,26 @@ theorem mtiva_family_converges_paper {T : ℕ → E → E} {F : E → E}
   exact mtiva_family_converges hT hFix hZ hk0 hk1 hF hτ0 hC1 hε₁ hβlo hβhi hε₂ hγ0 hγ1 hγlim
     hγs hϑ hδ hw hz hx
 
+/-- **Sanity check:** the constant case `Tₙ ≡ T` of `mtiva_family_converges`, via
+`zCondition_const`, gives exactly the statement of `mtiva_converges`. -/
+theorem mtiva_converges' {T F : E → E} (hT : ∀ x y, ‖T x - T y‖ ≤ ‖x - y‖)
+    (hFix : ∃ p, T p = p) {k : ℝ} (hk0 : 0 ≤ k) (hk1 : k < 1)
+    (hF : ∀ x y, ‖F x - F y‖ ≤ k * ‖x - y‖)
+    {x w z : ℕ → E} {ϑ δ β γ τ : ℕ → ℝ} {ε₁ ε₂ : ℝ}
+    (hτ0 : ∀ n, 0 ≤ τ n) (hC1 : Tendsto (fun n => τ n / γ n) atTop (𝓝 0))
+    (hε₁ : 0 < ε₁) (hβlo : ∀ n, ε₁ ≤ β n) (hβhi : ∀ n, β n ≤ ε₂) (hε₂ : ε₂ < 1)
+    (hγ0 : ∀ n, 0 < γ n) (hγ1 : ∀ n, γ n < 1) (hγlim : Tendsto γ atTop (𝓝 0))
+    (hγs : ¬ Summable γ)
+    (hϑ : ∀ n, |ϑ n| * ‖x (n + 2) - x (n + 1)‖ ≤ τ n)
+    (hδ : ∀ n, |δ n| * ‖x (n + 1) - x n‖ ≤ τ n)
+    (hw : ∀ n, w n = x (n + 2) + ϑ n • (x (n + 2) - x (n + 1)) + δ n • (x (n + 1) - x n))
+    (hz : ∀ n, z n = (1 - γ n) • T (w n) + γ n • F (w n))
+    (hx : ∀ n, x (n + 3) = (1 - β n) • T (w n) + β n • T (z n)) :
+    ∃ q, T q = q ∧ (∀ p, T p = p → ⟪F q - q, p - q⟫ ≤ 0) ∧ Tendsto x atTop (𝓝 q) := by
+  obtain ⟨p₀, hp₀⟩ := hFix
+  obtain ⟨q, hq, hvi, hlim⟩ := mtiva_family_converges (T := fun _ => T) (fun _ => hT)
+    ⟨p₀, fun _ => hp₀⟩ (zCondition_const hT) hk0 hk1 hF hτ0 hC1 hε₁ hβlo hβhi hε₂ hγ0 hγ1
+    hγlim hγs hϑ hδ hw hz hx
+  exact ⟨q, hq 0, fun p hp => hvi p fun _ => hp, hlim⟩
+
 end FixLean

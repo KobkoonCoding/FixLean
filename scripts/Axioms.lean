@@ -35,3 +35,7 @@ depend only on `propext`, `Classical.choice` and `Quot.sound`. -/
 #print axioms FixLean.ivmspa_converges'
 #print axioms FixLean.mtiva_family_converges
 #print axioms FixLean.mtiva_family_converges_paper
+#print axioms FixLean.mtiva_converges'
+#print axioms FixLean.zCondition_of_NST
+#print axioms FixLean.zCondition_relaxed
+#print axioms FixLean.zCondition_proxGrad
