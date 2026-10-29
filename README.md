@@ -1,13 +1,57 @@
 # FixLean
 
-## GitHub configuration
+FixLean is a Lean 4 library of convergence results for fixed-point algorithms used in convex
+optimization: inertial, viscosity and bilevel iterations. It starts with the real-sequence lemmas
+that almost every convergence proof for these methods relies on, and with the first full
+algorithm theorem, convergence of the inertial Krasnoselskii–Mann iteration in finite dimension.
+Every result is checked by the Lean kernel on top of [mathlib](https://github.com/leanprover-community/mathlib4).
 
-To set up your new GitHub repository, follow these steps:
+This is an early release (v0.1). Statements are kept close to the published sources so that a
+reader can compare them line by line.
 
-* Under your repository name, click **Settings**.
-* In the **Actions** section of the sidebar, click "General".
-* Check the box **Allow GitHub Actions to create and approve pull requests**.
-* Click the **Pages** section of the settings sidebar.
-* In the **Source** dropdown menu, select "GitHub Actions".
+## Results
 
-After following the steps above, you can remove this section from the README file.
+| Lean name | Statement | Source |
+|---|---|---|
+| `FixLean.alvarez_attouch` | `φₙ ≥ 0`, `δₙ ≥ 0` summable, `0 ≤ θₙ ≤ θ̄ < 1`, `φₙ₊₁ − φₙ ≤ θₙ(φₙ − φₙ₋₁) + δₙ` ⇒ `Σ [φₙ₊₁ − φₙ]₊ < ∞` and `(φₙ)` converges | F. Alvarez, H. Attouch, Set-Valued Anal. 9 (2001) 3–11, summability argument in the proof of Thm 2.1 |
+| `FixLean.quasiFejer_converges` | `aₙ ≥ 0`, `aₙ₊₁ ≤ (1 + εₙ)aₙ + δₙ`, `εₙ, δₙ ≥ 0` summable ⇒ `(aₙ)` converges | B. T. Polyak, *Introduction to Optimization* (1987), §2.2, Lemma 2 |
+| `FixLean.xu_lemma` | `aₙ ≥ 0`, `aₙ₊₁ ≤ (1 − γₙ)aₙ + γₙbₙ + cₙ`, `γₙ ∈ [0,1]`, `Σγₙ = ∞`, `limsup bₙ ≤ 0`, `cₙ ≥ 0` summable ⇒ `aₙ → 0` | H.-K. Xu, J. London Math. Soc. 66 (2002) 240–256, Lemma 2.5 |
+| `FixLean.inertial_km_converges` | `E` finite-dimensional real inner product space, `T` nonexpansive with `Fix T ≠ ∅`, `wₙ = xₙ + αₙ(xₙ − xₙ₋₁)`, `xₙ₊₁ = (1 − λₙ)wₙ + λₙTwₙ`, `0 ≤ αₙ ≤ ᾱ < 1`, `0 < inf λₙ ≤ sup λₙ < 1`, `Σ αₙ‖xₙ − xₙ₋₁‖² < ∞` ⇒ `xₙ → q` with `Tq = q` | P.-E. Maingé, J. Comput. Appl. Math. 219 (2008) 223–236, Thm 5 (finite-dimensional case) |
+
+Helper results: `exists_tendsto_of_succ_le_add`, `quasiFejer_bound`, `xu_unrolled`,
+`norm_sq_inertial`, `norm_sq_convex_comb`, `inertial_km_step`, `tendsto_zero_of_norm_sq`.
+
+Notes on the formal statements:
+* Sequences are indexed from `0`, so a recurrence written in a paper with `n − 1, n, n + 1` appears
+  here with `n, n + 1, n + 2`. Each docstring states the shift.
+* `Σγₙ = ∞` is written `¬ Summable γ`; for nonnegative `γ` this is equivalent.
+* `limsup bₙ ≤ 0` is written `∀ ε > 0, ∀ᶠ n in atTop, b n ≤ ε`, which avoids the junk values of
+  `limsup` for unbounded real sequences.
+* Maingé proves weak convergence in a Hilbert space. FixLean proves the finite-dimensional case,
+  where weak and norm convergence coincide. The Hilbert-space version is future work.
+
+## Build
+
+Requires [elan](https://github.com/leanprover/elan). The toolchain (`lean-toolchain`) and the
+mathlib version (`lakefile.toml`) are pinned.
+
+```bash
+lake exe cache get
+lake build
+lake env lean scripts/Axioms.lean
+```
+
+## Axiom check
+
+`scripts/Axioms.lean` prints the axioms that each main result depends on. None uses `sorry`.
+
+```
+'FixLean.alvarez_attouch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixLean.quasiFejer_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixLean.xu_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixLean.inertial_km_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+## License
+
+Apache-2.0. Copyright 2026 Kobkoon Janngam.
