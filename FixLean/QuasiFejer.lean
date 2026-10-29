@@ -48,8 +48,8 @@ lemma quasiFejer_bound {a ε δ : ℕ → ℝ} (ha : ∀ n, 0 ≤ a n) (hε : �
   induction n with
   | zero => simp
   | succ n ih =>
-    set A := a 0 + ∑ k ∈ range n, δ k
-    set E := Real.exp (∑ k ∈ range n, ε k)
+    set A := a 0 + ∑ k ∈ range n, δ k with hA
+    set E := Real.exp (∑ k ∈ range n, ε k) with hE'
     have hE : 1 ≤ E := Real.one_le_exp (sum_nonneg fun k _ => hε k)
     have he : 1 + ε n ≤ Real.exp (ε n) := by linarith [Real.add_one_le_exp (ε n)]
     have he1 : 1 ≤ Real.exp (ε n) := Real.one_le_exp (hε n)
@@ -62,6 +62,7 @@ lemma quasiFejer_bound {a ε δ : ℕ → ℝ} (ha : ∀ n, 0 ≤ a n) (hε : �
     calc a (n + 1) ≤ (1 + ε n) * a n + δ n := h n
       _ ≤ Real.exp (ε n) * (A * E) + δ n * (E * Real.exp (ε n)) := add_le_add h1 h2
       _ = (A + δ n) * (E * Real.exp (ε n)) := by ring
+      _ = _ := by rw [hA, hE']; ring
 
 /-- **Quasi-Fejér convergence lemma.** Let `a n ≥ 0`, `ε n ≥ 0`, `δ n ≥ 0` with `∑ ε n < ∞` and
 `∑ δ n < ∞`. If `a (n+1) ≤ (1 + ε n) * a n + δ n` for all `n`, then `(a n)` converges.
