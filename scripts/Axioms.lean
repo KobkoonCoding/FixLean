@@ -29,3 +29,7 @@ depend only on `propext`, `Classical.choice` and `Quot.sound`. -/
 #print axioms FixLean.ibigmspa_converges_paper
 #print axioms FixLean.timspa_converges
 #print axioms FixLean.timspa_converges_paper
+#print axioms FixLean.ivmspa_family_converges
+#print axioms FixLean.ivmspa_family_converges_paper
+#print axioms FixLean.zCondition_const
+#print axioms FixLean.ivmspa_converges'

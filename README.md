@@ -4,8 +4,9 @@ FixLean is a Lean 4 library of convergence results for fixed-point algorithms us
 optimization: inertial, viscosity and bilevel iterations. It starts with the real-sequence lemmas
 that almost every convergence proof for these methods relies on, convergence theorems for the
 inertial Krasnoselskii–Mann, inertial forward–backward and viscosity iterations in finite
-dimension, finite-dimensional special cases (`Tₙ ≡ T`, fixed step) of Theorems 1 and 2 of
-Janngam et al. (2023) on the inertial viscosity algorithm IVMSPA and its bilevel version IBiG-MSPA, the finite-dimensional special case (`Tₙ ≡ T`) of Theorem 1 of
+dimension, Theorem 1 of Janngam et al. (2023) on the inertial viscosity algorithm IVMSPA in finite
+dimension (for a family `{Tₙ}` under condition (Z), and for `Tₙ ≡ T`), the fixed-step
+finite-dimensional special case of its Theorem 2 on the bilevel version IBiG-MSPA, the finite-dimensional special case (`Tₙ ≡ T`) of Theorem 1 of
 Wattanataweekul–Janngam–Suantai (2023) on the two-step inertial viscosity algorithm MTIVA, the
 finite-dimensional special case (`Tₙ ≡ T`) of Theorem 3.1 of Janngam–Suantai–Wattanataweekul (2025)
 on the two-step inertial algorithm TIMSPA, and a general LASSO weak-duality / duality-gap lemma with a hand-checked 2×2 instance over ℝ
@@ -29,6 +30,7 @@ reader can compare them line by line.
 | `FixLean.viscosity_converges` | finite-dimensional, `T` nonexpansive with `Fix T ≠ ∅`, `h` a `k`-contraction, `xₙ₊₁ = αₙh(xₙ) + (1 − αₙ)Txₙ`, `αₙ ∈ [0,1]`, `αₙ → 0`, `Σαₙ = ∞`, `Σ\|αₙ₊₁ − αₙ\| < ∞` ⇒ `xₙ → q`, where `Tq = q` and `⟪h q − q, p − q⟫ ≤ 0` for all `p ∈ Fix T` (unique by `viscosity_point_unique`) | H.-K. Xu, J. Math. Anal. Appl. 298 (2004) 279–291, Thm 2.2 (citation to be verified) |
 | `FixLean.saejung_yotkaew` | `cₙ ≥ 0`, `tₙ ∈ [0,1]`, `Σtₙ = ∞`, `cₙ₊₁ ≤ (1 − tₙ)cₙ + tₙbₙ`, and `limsup b_{nᵢ} ≤ 0` for every subsequence with `liminf (c_{nᵢ+1} − c_{nᵢ}) ≥ 0` ⇒ `cₙ → 0` (also an `ε`–`δ` form, `saejung_yotkaew_eps`) | S. Saejung, P. Yotkaew, Nonlinear Anal. 75 (2012) 742–750, Lemma 2.6 (to be checked); Lemma 3 in Janngam et al. (2023) |
 | `FixLean.ivmspa_converges_paper` (general-θ version `ivmspa_converges`) | Theorem 1 of Janngam et al. (2023) for IVMSPA (Algorithm 1) with `Tₙ ≡ T` in finite dimension: `yₙ = xₙ + θₙ(xₙ − xₙ₋₁)`, `zₙ = (1 − αₙ)yₙ + αₙSyₙ`, `wₙ = (1 − βₙ)zₙ + βₙTzₙ`, `xₙ₊₁ = (1 − γₙ)wₙ + γₙTwₙ`, `S` a `k`-contraction, (C1) `0 < a₁ ≤ βₙ ≤ a₂ < 1`, (C2) `αₙ, γₙ ∈ (0,1)`, `αₙ → 0`, `Σαₙ = ∞`, (C3) `τₙ → 0`, and the paper's `θₙ = min{(pₙ − 1)/pₙ₊₁, αₙτₙ/‖xₙ − xₙ₋₁‖}` (`ivmspa_converges` only needs `0 ≤ θₙ`, `θₙ‖xₙ − xₙ₋₁‖ ≤ αₙτₙ`) ⇒ `xₙ → ă` with `Tă = ă` and `⟪Să − ă, p − ă⟫ ≤ 0` for all `p ∈ Fix T` (i.e. `ă = P_{Fix T}Să`) | K. Janngam, S. Suantai, Y. J. Cho, A. Kaewkhao, R. Wattanataweekul, Mathematics 11(14) (2023) 3241, Theorem 1, https://doi.org/10.3390/math11143241 |
+| `FixLean.ivmspa_family_converges_paper` (general-θ version `ivmspa_family_converges`) | Theorem 1 of Janngam et al. (2023) for a **family** `{Tₙ}` of nonexpansive maps in finite dimension, with `Γ = ⋂ Fix Tₙ ≠ ∅` and the paper's condition (Z) stated literally (`ZCondition`: every cluster point of a bounded `u` with `uₙ − Tₙuₙ → 0` lies in `Γ`) ⇒ `xₙ → ă ∈ Γ` with `⟪Să − ă, p − ă⟫ ≤ 0` for all `p ∈ Γ`. `zCondition_const` proves (Z) for `Tₙ ≡ T` (Remark 1) and `ivmspa_converges'` recovers the constant case | same paper, Theorem 1 and Remark 1 |
 | `FixLean.theta_spec`, `FixLean.fista_seq_ge_one` | the paper's `θₙ = min{(pₙ − 1)/pₙ₊₁, αₙτₙ/‖xₙ − xₙ₋₁‖}` with `p₁ = 1`, `pₙ₊₁ = (1 + √(1 + 4pₙ²))/2` satisfies `0 ≤ θₙ` and `θₙ‖xₙ − xₙ₋₁‖ ≤ αₙτₙ` | same paper, Algorithm 1 |
 | `FixLean.gradStep_contraction` | `σL/(σ+L)‖x−y‖² + 1/(σ+L)‖∇ωx−∇ωy‖² ≤ ⟪∇ωx−∇ωy, x−y⟫`, `σ, L > 0`, `0 < s ≤ 2/(L+σ)` ⇒ `I − s∇ω` is a contraction with constant `√(1 − 2sσL/(σ+L)) < 1` | Proposition 1 in Janngam et al. (2023), from S. Sabach, S. Shtern, SIAM J. Optim. 27 (2017) 640–660 (lemma number to be checked) |
 | `FixLean.ibigmspa_converges_paper` (general-θ version `ibigmspa_converges`) | Theorem 2 of Janngam et al. (2023) (Algorithm 2, bilevel `min ω` over `argmin (f+g)`) in finite dimension with a fixed step `c ∈ (0, 2/L_f]` and `s ∈ (0, 2/(L+σ)]` (the closed endpoint `s = 2/(L+σ)` generalises the paper's open interval): under (C1)–(C3) and the paper's `θₙ` (`ibigmspa_converges` allows any `θ` with `0 ≤ θₙ`, `θₙ‖xₙ−xₙ₋₁‖ ≤ αₙτₙ`, which covers the paper's `θₙ` via `theta_spec`), `xₙ → ă` with `ă ∈ argmin (f+g)` and `ω(ă) ≤ ω(p)` for all `p ∈ argmin (f+g)`. Assumed, not derived: co-coercivity of `∇f`, nonexpansive `P` for `prox_{cg}`, `Fix (P∘(I−c∇f)) = argmin (f+g)`, and the two first-order inequalities for `ω` | same paper, Theorem 2 |
@@ -45,8 +47,8 @@ Helper results: `exists_tendsto_of_succ_le_add`, `quasiFejer_bound`, `xu_unrolle
 
 IVMSPA differs from the paper's Theorem 1 by specialising (finite dimension, `C = E`, `Tₙ ≡ T`)
 or by mild generalisation (`0 ≤ k < 1` instead of `0 < k < 1`; `ivmspa_converges` allows any
-`θₙ` with the one property the proof uses). `Tₙ ≡ T` is a substantial specialisation: the paper
-covers a family `{Tₙ}` under condition (Z). Theorem 2 is formalized only with a fixed step `c`;
+`θₙ` with the one property the proof uses). `Tₙ ≡ T` is a substantial specialisation, removed in
+`FixLean/IVMSPAFamily.lean`, which covers a family `{Tₙ}` under condition (Z). Theorem 2 is formalized only with a fixed step `c`;
 the paper's varying `cₙ` (a genuine family `Tₙ`) is not covered.
 `NOTES/statement-audit.md` records two findings: a harmless index swap in the proof of
 Janngam et al. (2023), Theorem 1, and a sign error (`δₙ` for `|δₙ|`) in inequality (19) of
@@ -111,6 +113,10 @@ lake env lean scripts/Axioms.lean
 'FixLean.ibigmspa_converges_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FixLean.timspa_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FixLean.timspa_converges_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixLean.ivmspa_family_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixLean.ivmspa_family_converges_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixLean.zCondition_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixLean.ivmspa_converges'' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ## License

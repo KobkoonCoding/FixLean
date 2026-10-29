@@ -11,3 +11,4 @@ import FixLean.IVMSPA
 import FixLean.IBiGMSPA
 import FixLean.MTIVA
 import FixLean.TIMSPA
+import FixLean.IVMSPAFamily
