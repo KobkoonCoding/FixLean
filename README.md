@@ -5,7 +5,8 @@ optimization: inertial, viscosity and bilevel iterations. It starts with the rea
 that almost every convergence proof for these methods relies on, convergence theorems for the
 inertial Krasnoselskii–Mann, inertial forward–backward and viscosity iterations in finite
 dimension, Theorems 1 and 2 of Janngam et al. (2023) on the inertial viscosity algorithm IVMSPA and its
-bilevel version IBiG-MSPA, and an
+bilevel version IBiG-MSPA, Theorem 1 of Wattanataweekul–Janngam–Suantai (2023) on the two-step
+inertial viscosity algorithm MTIVA, and a
 general LASSO weak-duality / duality-gap lemma with a hand-checked 2×2 instance over ℝ
 (verified by `norm_num`; not yet a computable checker for solver output).
 Every result is checked by the Lean kernel on top of [mathlib](https://github.com/leanprover-community/mathlib4).
@@ -30,6 +31,8 @@ reader can compare them line by line.
 | `FixLean.theta_spec`, `FixLean.fista_seq_ge_one` | the paper's `θₙ = min{(pₙ − 1)/pₙ₊₁, αₙτₙ/‖xₙ − xₙ₋₁‖}` with `p₁ = 1`, `pₙ₊₁ = (1 + √(1 + 4pₙ²))/2` satisfies `0 ≤ θₙ` and `θₙ‖xₙ − xₙ₋₁‖ ≤ αₙτₙ` | same paper, Algorithm 1 |
 | `FixLean.gradStep_contraction` | `σL/(σ+L)‖x−y‖² + 1/(σ+L)‖∇ωx−∇ωy‖² ≤ ⟪∇ωx−∇ωy, x−y⟫`, `σ, L > 0`, `0 < s ≤ 2/(L+σ)` ⇒ `I − s∇ω` is a contraction with constant `√(1 − 2sσL/(σ+L)) < 1` | Proposition 1 in Janngam et al. (2023), from S. Sabach, S. Shtern, SIAM J. Optim. 27 (2017) 640–660 (lemma number to be checked) |
 | `FixLean.ibigmspa_converges` | Theorem 2 of Janngam et al. (2023) (Algorithm 2, bilevel `min ω` over `argmin (f+g)`) in finite dimension with a fixed step `c ∈ (0, 2/L_f]`: under (C1)–(C3) and the θ condition, `xₙ → ă` with `ă ∈ argmin (f+g)` and `ω(ă) ≤ ω(p)` for all `p ∈ argmin (f+g)`. Assumed, not derived: co-coercivity of `∇f`, nonexpansive `P` for `prox_{cg}`, `Fix (P∘(I−c∇f)) = argmin (f+g)`, and the two first-order inequalities for `ω` | same paper, Theorem 2 |
+| `FixLean.mtiva_converges_paper` (general version `mtiva_converges`) | Theorem 1 of Wattanataweekul–Janngam–Suantai (2023) for the two-step inertial viscosity algorithm MTIVA with `Tₙ ≡ T` in finite dimension: `wₙ = xₙ + ϑₙ(xₙ − xₙ₋₁) + δₙ(xₙ₋₁ − xₙ₋₂)`, `zₙ = (1 − γₙ)Twₙ + γₙF(wₙ)`, `xₙ₊₁ = (1 − βₙ)Twₙ + βₙTzₙ`, `ϑₙ, δₙ` from (13)–(14), `F` a `k`-contraction, (C1) `τₙ/γₙ → 0`, (C2) `0 < ε₁ ≤ βₙ ≤ ε₂ < 1`, (C3) `γₙ ∈ (0,1)`, `γₙ → 0`, `Σγₙ = ∞` ⇒ `xₙ → p̆` with `Tp̆ = p̆` and `⟪Fp̆ − p̆, p − p̆⟫ ≤ 0` for all `p ∈ Fix T`. Start values `x₋₁, x₀, x₁` are `x 0, x 1, x 2` (index shift by one) | R. Wattanataweekul, K. Janngam, S. Suantai, Mathematics 11(16) (2023) 3518, Theorem 1, https://doi.org/10.3390/math11163518 |
+| `FixLean.audit_eq19_step_fails` | the step in (19) of that proof, with `δₙ ≤ 0` in place of `\|δₙ\|`, fails in general (statement-audit finding 2) | — |
 | `FixLean.lasso_weak_duality` | `\|(Aᵀu)ⱼ\| ≤ μ` for all `j` ⇒ `−⟨u, b⟩ − ½‖u‖² ≤ ½‖Ax − b‖² + μ‖x‖₁` for all `x` | standard Fenchel duality |
 | `FixLean.lasso_gap_certificate` | dual-feasible `u` and `f(x̂) − D(u) ≤ ε` ⇒ `f(x̂) ≤ f(x) + ε` for all `x` | standard |
 | `FixLean.ex_exact_minimizer`, `FixLean.ex_eps_minimizer` | for `A = [[2,1],[1,3]]`, `b = (3,1)`, `μ = 1`: `(6/5, 0)` is an exact minimizer and `(1, 0)` is `1/10`-optimal, both certified with `u = (−3/5, 1/5)` by `norm_num` in exact arithmetic | — |
@@ -43,7 +46,9 @@ or by mild generalisation (`0 ≤ k < 1` instead of `0 < k < 1`; `ivmspa_converg
 `θₙ` with the one property the proof uses). `Tₙ ≡ T` is a substantial specialisation: the paper
 covers a family `{Tₙ}` under condition (Z). Theorem 2 is formalized only with a fixed step `c`;
 the paper's varying `cₙ` (a genuine family `Tₙ`) is not covered.
-`NOTES/statement-audit.md` records a harmless index swap found in the paper's proof.
+`NOTES/statement-audit.md` records two findings: a harmless index swap in the proof of
+Janngam et al. (2023), Theorem 1, and a sign error (`δₙ` for `|δₙ|`) in inequality (19) of
+Wattanataweekul et al. (2023), which does not affect that theorem.
 
 Notes on the formal statements:
 * Sequences are indexed from `0`, so a recurrence written in a paper with `n − 1, n, n + 1` appears
@@ -97,6 +102,9 @@ lake env lean scripts/Axioms.lean
 'FixLean.ibigmspa_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FixLean.ivmspa_converges_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FixLean.viscosity_point_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixLean.mtiva_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixLean.mtiva_converges_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixLean.audit_eq19_step_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ## License
