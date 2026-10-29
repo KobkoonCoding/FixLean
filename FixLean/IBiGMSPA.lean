@@ -132,4 +132,40 @@ theorem ibigmspa_converges {f g ω : E → ℝ} {G P Gω : E → E} {Lf c σ L s
     linarith
   linarith [hωgrad q p]
 
+/-- **Theorem 2 of Janngam et al. (2023) with the paper's inertial parameter**, finite
+dimension, fixed step `c`. Same as `ibigmspa_converges`, but `θₙ` is the one of Algorithm 1
+(`p₁ = 1`, `pₙ₊₁ = (1 + √(1 + 4pₙ²))/2`, `θₙ = (pₙ − 1)/pₙ₊₁` if `xₙ = xₙ₋₁`, else
+`min{(pₙ − 1)/pₙ₊₁, αₙτₙ/‖xₙ − xₙ₋₁‖}`), with the index shift of `ivmspa_converges_paper`. -/
+theorem ibigmspa_converges_paper {f g ω : E → ℝ} {G P Gω : E → E} {Lf c σ L s : ℝ}
+    (hLf : 0 < Lf) (hc : 0 < c) (hcL : c ≤ 2 / Lf)
+    (hG : ∀ x y, ‖G x - G y‖ ^ 2 ≤ Lf * ⟪G x - G y, x - y⟫)
+    (hP : ∀ x y, ‖P x - P y‖ ≤ ‖x - y‖)
+    (hFixArg : ∀ x, P (x - c • G x) = x ↔ ∀ y, f x + g x ≤ f y + g y)
+    (hne : ∃ x, ∀ y, f x + g x ≤ f y + g y)
+    (hσ : 0 < σ) (hL : 0 < L) (hs : 0 < s) (hsL : s ≤ 2 / (L + σ))
+    (hωgrad : ∀ x y, ω x + ⟪Gω x, y - x⟫ ≤ ω y)
+    (hco : ∀ x y, σ * L / (σ + L) * ‖x - y‖ ^ 2 + 1 / (σ + L) * ‖Gω x - Gω y‖ ^ 2 ≤
+      ⟪Gω x - Gω y, x - y⟫)
+    {x y z w : ℕ → E} {p θ α β γ τ : ℕ → ℝ} {a₁ a₂ : ℝ}
+    (ha₁ : 0 < a₁) (hβlo : ∀ n, a₁ ≤ β n) (hβhi : ∀ n, β n ≤ a₂) (ha₂ : a₂ < 1)
+    (hα0 : ∀ n, 0 < α n) (hα1 : ∀ n, α n < 1) (hγ0 : ∀ n, 0 < γ n) (hγ1 : ∀ n, γ n < 1)
+    (hαlim : Tendsto α atTop (𝓝 0)) (hαs : ¬ Summable α)
+    (hτ0 : ∀ n, 0 < τ n) (hτlim : Tendsto τ atTop (𝓝 0))
+    (hp0 : p 0 = 1) (hp : ∀ n, p (n + 1) = (1 + √(1 + 4 * p n ^ 2)) / 2)
+    (hθdef : ∀ n, θ n = if ‖x (n + 1) - x n‖ = 0 then (p n - 1) / p (n + 1)
+      else min ((p n - 1) / p (n + 1)) (α n * τ n / ‖x (n + 1) - x n‖))
+    (hy : ∀ n, y n = x (n + 1) + θ n • (x (n + 1) - x n))
+    (hz : ∀ n, z n = (1 - α n) • y n + α n • (y n - s • Gω (y n)))
+    (hw : ∀ n, w n = (1 - β n) • z n + β n • P (z n - c • G (z n)))
+    (hx : ∀ n, x (n + 2) = (1 - γ n) • w n + γ n • P (w n - c • G (w n))) :
+    ∃ q, (∀ y, f q + g q ≤ f y + g y) ∧
+      (∀ p, (∀ y, f p + g p ≤ f y + g y) → ω q ≤ ω p) ∧ Tendsto x atTop (𝓝 q) := by
+  have hspec : ∀ n, 0 ≤ θ n ∧ θ n * ‖x (n + 1) - x n‖ ≤ α n * τ n := fun n => by
+    rw [hθdef n]
+    exact theta_spec (fista_seq_ge_one hp0 hp n).2
+      (mul_nonneg (hα0 n).le (hτ0 n).le) (norm_nonneg _)
+  exact ibigmspa_converges hLf hc hcL hG hP hFixArg hne hσ hL hs hsL hωgrad hco ha₁ hβlo hβhi
+    ha₂ hα0 hα1 hγ0 hγ1 hαlim hαs hτ0 hτlim (fun n => (hspec n).1) (fun n => (hspec n).2)
+    hy hz hw hx
+
 end FixLean
