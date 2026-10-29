@@ -27,3 +27,5 @@ depend only on `propext`, `Classical.choice` and `Quot.sound`. -/
 #print axioms FixLean.mtiva_converges_paper
 #print axioms FixLean.audit_eq19_step_fails
 #print axioms FixLean.ibigmspa_converges_paper
+#print axioms FixLean.timspa_converges
+#print axioms FixLean.timspa_converges_paper

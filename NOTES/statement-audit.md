@@ -32,3 +32,29 @@ the source, the location, what was found, and whether it affects the result.
   proves Theorem 1 (finite dimension, `Tₙ ≡ T`) along this corrected route.
 - Found by: the supervisor session (flagged as possible); confirmed during formalization
   (30 Oct 2026).
+
+## 3. Janngam–Suantai–Wattanataweekul (2025), proof of Lemma 3.2
+
+- Source: K. Janngam, S. Suantai, R. Wattanataweekul, *A novel fixed-point based two-step
+  inertial algorithm for convex minimization in deep learning data classification*, AIMS
+  Mathematics 10(3) (2025) 6209–6232, https://doi.org/10.3934/math.2025283.
+- Location: last step of the proof of Lemma 3.2 (p. 6216), "So, we get from (C3), (3.5), (3.6)
+  and (3.10) that lim ‖Tₙxₙ − xₙ‖ = 0".
+- Finding (confirmed, typo-level): only conditions (C1) and (C2) are stated (p. 6214). The step
+  uses the lower bound `βₙ(1 − βₙ) ≥ a₁(1 − a₂) > 0`, which comes from (C2). The label "(C3)"
+  appears to be a mislabel of "(C2)".
+- Effect: none on the result. `FixLean/TIMSPA.lean` uses (C2) at this step (`h35`, `hbm`).
+- Found by: the supervisor session (flagged as possible); confirmed against the PDF during
+  formalization (30 Oct 2026).
+
+## 4. Janngam–Suantai–Wattanataweekul (2025), Remark 3.2
+
+- Source: as in finding 3.
+- Location: Remark 3.2 (p. 6216), "From the condition (C2), we can choose νₙ in such a way that
+  lim νₙ/eₙ = 0", where `νₙ = 2τₙ`.
+- Finding (confirmed, typo-level): `νₙ = 2τₙ` is controlled by (C1) (`∑ τₙ < ∞`), not by (C2)
+  (bounds on `βₙ`). The label "(C2)" appears to be a mislabel of "(C1)".
+- Effect: none. Remark 3.2 is a comment on the convergence rate and is not used in Theorem 3.1;
+  it is not formalized.
+- Found by: the supervisor session (flagged as possible); confirmed against the PDF during
+  formalization (30 Oct 2026).
