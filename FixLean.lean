@@ -14,3 +14,4 @@ import FixLean.TIMSPA
 import FixLean.IVMSPAFamily
 import FixLean.MTIVAFamily
 import FixLean.ZInstances
+import FixLean.Hilbert.WeakCompact
