@@ -17,3 +17,4 @@ import FixLean.ZInstances
 import FixLean.Hilbert.WeakCompact
 import FixLean.Hilbert.Opial
 import FixLean.Hilbert.Demiclosed
+import FixLean.Hilbert.KMWeak
