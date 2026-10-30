@@ -1,6 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.Normed.Module.WeakDual
 import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
+import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 
 /-!
 # Weak convergence and weak sequential compactness in a real Hilbert space
@@ -11,11 +12,14 @@ Weak convergence of a sequence is defined by testing against every vector:
 * `WeakTendsto.unique`: weak limits are unique.
 * `WeakTendsto.bounded`: weakly convergent sequences are bounded (via mathlib's
   Banach–Steinhaus theorem; needs `CompleteSpace H`).
-* `exists_weakTendsto_subseq`: in a **separable** real Hilbert space every bounded sequence has
-  a weakly convergent subsequence. Proof: map `x n` to `⟪x n, ·⟫` in the weak-* dual, apply
-  mathlib's sequential Banach–Alaoglu theorem (`WeakDual.isSeqCompact_closedBall`, which needs
-  separability) and pull the limit back with the Fréchet–Riesz theorem
+* `exists_weakTendsto_subseq_of_separable`: in a **separable** real Hilbert space every bounded
+  sequence has a weakly convergent subsequence. Proof: map `x n` to `⟪x n, ·⟫` in the weak-* dual,
+  apply mathlib's sequential Banach–Alaoglu theorem (`WeakDual.isSeqCompact_closedBall`, which
+  needs separability) and pull the limit back with the Fréchet–Riesz theorem
   (`InnerProductSpace.toDual`, which needs completeness).
+* `exists_weakTendsto_subseq`: the same in an arbitrary real Hilbert space. Proof: apply the
+  separable case in the closed linear span `K` of the sequence (separable, complete), and test
+  against `y ∈ H` through the orthogonal projection onto `K`.
 -/
 
 open Filter Topology
@@ -58,7 +62,8 @@ lemma WeakTendsto.bounded [CompleteSpace H] {x : ℕ → H} {p : H} (h : WeakTen
 
 /-- **Weak sequential compactness of bounded sets** in a separable real Hilbert space: every
 bounded sequence has a weakly convergent subsequence. -/
-theorem exists_weakTendsto_subseq [CompleteSpace H] [TopologicalSpace.SeparableSpace H]
+theorem exists_weakTendsto_subseq_of_separable [CompleteSpace H]
+    [TopologicalSpace.SeparableSpace H]
     {x : ℕ → H} (hb : ∃ C, ∀ n, ‖x n‖ ≤ C) :
     ∃ p, ∃ φ : ℕ → ℕ, StrictMono φ ∧ WeakTendsto (x ∘ φ) p := by
   obtain ⟨C, hC⟩ := hb
@@ -69,5 +74,24 @@ theorem exists_weakTendsto_subseq [CompleteSpace H] [TopologicalSpace.SeparableS
   refine ⟨(InnerProductSpace.toDual ℝ H).symm (WeakDual.toStrongDual a), φ, hφ, fun y => ?_⟩
   rw [InnerProductSpace.toDual_symm_apply]
   exact ((WeakDual.eval_continuous y).tendsto a).comp hlim
+
+/-- **Weak sequential compactness of bounded sets** in a real Hilbert space (no separability):
+every bounded sequence has a weakly convergent subsequence. -/
+theorem exists_weakTendsto_subseq [CompleteSpace H] {x : ℕ → H} (hb : ∃ C, ∀ n, ‖x n‖ ≤ C) :
+    ∃ p, ∃ φ : ℕ → ℕ, StrictMono φ ∧ WeakTendsto (x ∘ φ) p := by
+  obtain ⟨C, hC⟩ := hb
+  set K := (Submodule.span ℝ (Set.range x)).topologicalClosure with hK
+  have hsep : TopologicalSpace.IsSeparable (K : Set H) := by
+    rw [hK, Submodule.topologicalClosure_coe]
+    exact ((Set.countable_range x).isSeparable.span (R := ℝ)).closure
+  have : TopologicalSpace.SeparableSpace K := hsep.separableSpace
+  have hmem : ∀ n, x n ∈ K := fun n =>
+    Submodule.le_topologicalClosure _ (Submodule.subset_span ⟨n, rfl⟩)
+  let u : ℕ → K := fun n => ⟨x n, hmem n⟩
+  obtain ⟨p, φ, hφ, hw⟩ := exists_weakTendsto_subseq_of_separable (x := u) ⟨C, hC⟩
+  refine ⟨(p : H), φ, hφ, fun y => ?_⟩
+  have h := hw (K.orthogonalProjectionOnto y)
+  simp only [Function.comp_apply, Submodule.inner_orthogonalProjectionOnto_eq_of_mem_left] at h
+  exact h
 
 end FixLean

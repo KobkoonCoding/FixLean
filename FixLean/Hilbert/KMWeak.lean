@@ -5,7 +5,7 @@ import FixLean.InertialKM
 /-!
 # Weak convergence of the Krasnoselskii–Mann iteration in a real Hilbert space
 
-Let `H` be a separable real Hilbert space, `T : H → H` nonexpansive with a fixed point, and
+Let `H` be a real Hilbert space, `T : H → H` nonexpansive with a fixed point, and
 `x (n+1) = (1 - α n) • x n + α n • T (x n)` with `a ≤ α n ≤ 1 - a` for some `a > 0`. Then `x n`
 converges weakly to a fixed point of `T` (`km_weak_converges`).
 
@@ -16,8 +16,7 @@ Source: S. Reich, *Weak convergence theorems for nonexpansive mappings in Banach
 J. Math. Anal. Appl. 67 (1979) 274–276 (Hilbert-space special case); see also H. H. Bauschke,
 P. L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, 2nd ed.,
 Springer 2017, Theorem 5.15 (to be checked). Reich's theorem allows `∑ α n (1 - α n) = ∞`;
-here we take the common special case `α n ∈ [a, 1 - a]`. Separability is assumed because our
-weak sequential compactness (`exists_weakTendsto_subseq`) uses it.
+here we take the common special case `α n ∈ [a, 1 - a]`. No separability is assumed.
 -/
 
 open Filter Topology
@@ -40,11 +39,11 @@ lemma km_step {T : H → H} (hT : ∀ x y, ‖T x - T y‖ ≤ ‖x - y‖) {p :
   rw [e]
   nlinarith [mul_le_mul_of_nonneg_left hsq ht]
 
-/-- **Krasnoselskii–Mann theorem, weak convergence (Reich).** Let `H` be a separable real
-Hilbert space and `T : H → H` nonexpansive with at least one fixed point. If
+/-- **Krasnoselskii–Mann theorem, weak convergence (Reich).** Let `H` be a real Hilbert
+space and `T : H → H` nonexpansive with at least one fixed point. If
 `x (n+1) = (1 - α n) • x n + α n • T (x n)` with `a ≤ α n ≤ 1 - a` for some `a > 0`, then `x n`
 converges weakly (`WeakTendsto`: `⟪x n, y⟫ → ⟪p, y⟫` for all `y`) to a fixed point `p` of `T`. -/
-theorem km_weak_converges [CompleteSpace H] [TopologicalSpace.SeparableSpace H] {T : H → H}
+theorem km_weak_converges [CompleteSpace H] {T : H → H}
     (hT : ∀ x y, ‖T x - T y‖ ≤ ‖x - y‖) (hFix : ∃ p, T p = p) {x : ℕ → H} {α : ℕ → ℝ}
     {a : ℝ} (ha : 0 < a) (hlo : ∀ n, a ≤ α n) (hhi : ∀ n, α n ≤ 1 - a)
     (hx : ∀ n, x (n + 1) = (1 - α n) • x n + α n • T (x n)) :

@@ -1,7 +1,7 @@
 import FixLean.Hilbert.WeakCompact
 
 /-!
-# Opial's lemma in a separable real Hilbert space
+# Opial's lemma in a real Hilbert space
 
 Let `C` be a nonempty set and `x : ℕ → H` a sequence such that
 * `‖x n - p‖` converges for every `p ∈ C`, and
@@ -12,8 +12,8 @@ Then `x` converges weakly to a point of `C` (`opial`).
 Source: Z. Opial, *Weak convergence of the sequence of successive approximations for
 nonexpansive mappings*, Bull. Amer. Math. Soc. 73 (1967) 591–597; in the form of
 H. H. Bauschke, P. L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert
-Spaces*, 2nd ed., Springer 2017, Lemma 2.47 (to be checked). Separability is assumed because
-our weak sequential compactness (`exists_weakTendsto_subseq`) uses it.
+Spaces*, 2nd ed., Springer 2017, Lemma 2.47 (to be checked). No separability is assumed: weak
+sequential compactness (`exists_weakTendsto_subseq`) is proved for every real Hilbert space.
 -/
 
 open Filter Topology
@@ -49,11 +49,11 @@ lemma eq_of_weak_cluster {x : ℕ → H} {p p' : H} {r r' : ℝ}
   have h3 : ⟪p - p', p - p'⟫ = 0 := by rw [inner_sub_left]; linarith
   exact sub_eq_zero.1 (inner_self_eq_zero.1 h3)
 
-/-- **Opial's lemma.** In a separable real Hilbert space, let `C` be nonempty and let `x` be a
+/-- **Opial's lemma.** In a real Hilbert space, let `C` be nonempty and let `x` be a
 sequence such that `‖x n - p‖` converges for every `p ∈ C` and every weak sequential cluster point
 of `x` (weak limit of a subsequence `x ∘ φ`, `φ` strictly increasing) lies in `C`. Then `x`
 converges weakly to a point of `C`. -/
-theorem opial [CompleteSpace H] [TopologicalSpace.SeparableSpace H] {C : Set H}
+theorem opial [CompleteSpace H] {C : Set H}
     (hC : C.Nonempty) {x : ℕ → H}
     (hconv : ∀ p ∈ C, ∃ r, Tendsto (fun n => ‖x n - p‖) atTop (𝓝 r))
     (hclust : ∀ (q : H) (φ : ℕ → ℕ), StrictMono φ → WeakTendsto (x ∘ φ) q → q ∈ C) :
