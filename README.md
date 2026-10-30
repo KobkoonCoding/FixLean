@@ -9,7 +9,9 @@ dimension with `C = E` (for a family `{Tₙ}` under condition (Z), and for `Tₙ
 finite-dimensional special case of its Theorem 2 on the bilevel version IBiG-MSPA, Theorem 1 of Wattanataweekul–Janngam–Suantai (2023) on the two-step inertial viscosity algorithm
 MTIVA in finite dimension (for a family `{Tₙ}` under condition (Z), and for `Tₙ ≡ T`), the
 finite-dimensional special case (`Tₙ ≡ T`) of Theorem 3.1 of Janngam–Suantai–Wattanataweekul (2025)
-on the two-step inertial algorithm TIMSPA, and a general LASSO weak-duality / duality-gap lemma with a hand-checked 2×2 instance over ℝ
+on the two-step inertial algorithm TIMSPA, weak convergence of the Krasnoselskii–Mann and
+inertial Krasnoselskii–Mann iterations in an arbitrary real Hilbert space (with weak sequential
+compactness, Opial's lemma and the demiclosedness principle), and a general LASSO weak-duality / duality-gap lemma with a hand-checked 2×2 instance over ℝ
 (verified by `norm_num`; not yet a computable checker for solver output).
 Every result is checked by the Lean kernel on top of [mathlib](https://github.com/leanprover-community/mathlib4).
 
@@ -45,10 +47,29 @@ reader can compare them line by line.
 | `FixLean.lasso_gap_certificate` | dual-feasible `u` and `f(x̂) − D(u) ≤ ε` ⇒ `f(x̂) ≤ f(x) + ε` for all `x` | standard |
 | `FixLean.ex_exact_minimizer`, `FixLean.ex_eps_minimizer` | for `A = [[2,1],[1,3]]`, `b = (3,1)`, `μ = 1`: `(6/5, 0)` is an exact minimizer and `(1, 0)` is `1/10`-optimal, both certified with `u = (−3/5, 1/5)` by `norm_num` in exact arithmetic | — |
 
+### Real Hilbert spaces (infinite-dimensional)
+
+`H` is a real Hilbert space (`[InnerProductSpace ℝ H] [CompleteSpace H]`); no separability or
+finite dimension is assumed. Weak convergence is `WeakTendsto x p : ∀ y, ⟪xₙ, y⟫ → ⟪p, y⟫`
+(our own definition, shown equal to convergence in mathlib's `WeakSpace ℝ H` by
+`weakTendsto_iff_tendsto_weakSpace`).
+
+| Lean name | Statement | Source |
+|---|---|---|
+| `FixLean.WeakTendsto.bounded` | weakly convergent sequences are bounded | uniform boundedness (mathlib's `banach_steinhaus`) |
+| `FixLean.exists_weakTendsto_subseq` (separable case `exists_weakTendsto_subseq_of_separable`) | every bounded sequence has a weakly convergent subsequence | mathlib's sequential Banach–Alaoglu (`WeakDual.isSeqCompact_closedBall`) + Fréchet–Riesz, then reduction to the closed span of the sequence |
+| `FixLean.opial` | `C ≠ ∅`, `‖xₙ − p‖` converges for every `p ∈ C`, every weak sequential cluster point of `(xₙ)` lies in `C` ⇒ `xₙ ⇀ p` for some `p ∈ C` | Z. Opial, Bull. Amer. Math. Soc. 73 (1967) 591–597; Bauschke–Combettes (2017), Lemma 2.47 (to be checked) |
+| `FixLean.demiclosed` | `T` nonexpansive, `xₙ ⇀ p`, `xₙ − Txₙ → 0` ⇒ `Tp = p` | Browder (1968); Bauschke–Combettes (2017), Cor. 4.28 (to be checked) |
+| `FixLean.km_weak_converges` | `T` nonexpansive with `Fix T ≠ ∅`, `xₙ₊₁ = (1 − αₙ)xₙ + αₙTxₙ`, `a ≤ αₙ ≤ 1 − a` for some `a > 0` ⇒ `xₙ ⇀ p` with `Tp = p` | S. Reich, J. Math. Anal. Appl. 67 (1979) 274–276 (Hilbert special case, `αₙ ∈ [a, 1 − a]` instead of `Σαₙ(1 − αₙ) = ∞`); Bauschke–Combettes (2017), Thm 5.15 (to be checked) |
+| `FixLean.inertial_km_weak_converges` | the hypotheses of `inertial_km_converges`, with `H` a real Hilbert space ⇒ `xₙ ⇀ q` with `Tq = q` | Maingé (2008), Section 3, with `T_k ≡ T` (theorem number to be checked) |
+| `FixLean.weakTendsto_iff_tendsto_weakSpace` | `WeakTendsto x p ↔ xₙ → p` in `WeakSpace ℝ H` | — |
+
 Helper results: `exists_tendsto_of_succ_le_add`, `quasiFejer_bound`, `xu_unrolled`,
 `norm_sq_inertial`, `norm_sq_convex_comb`, `inertial_km_step`, `tendsto_zero_of_norm_sq`,
 `forward_step_sq_le`, `convex_fixedPoints`, `isClosed_fixedPoints`, `exists_viscosity_point`,
-`relaxed_fixed_iff`, `relaxed_nonexpansive`, `lipschitz_of_cocoercive`.
+`relaxed_fixed_iff`, `relaxed_nonexpansive`, `lipschitz_of_cocoercive`, `WeakTendsto.unique`,
+`WeakTendsto.comp`, `weakTendsto_of_tendsto`, `WeakTendsto.add_tendsto_zero`,
+`eq_of_weak_cluster`, `km_step`, `topDualPairing_flip_injective`.
 
 IVMSPA differs from the paper's Theorem 1 by specialising (finite dimension, `C = E`, `Tₙ ≡ T`)
 or by mild generalisation (`0 ≤ k < 1` instead of `0 < k < 1`; `ivmspa_converges` allows any
@@ -67,9 +88,10 @@ Notes on the formal statements:
 * `Σγₙ = ∞` is written `¬ Summable γ`; for nonnegative `γ` this is equivalent.
 * `limsup bₙ ≤ 0` is written `∀ ε > 0, ∀ᶠ n in atTop, b n ≤ ε`, which avoids the junk values of
   `limsup` for unbounded real sequences.
-* Maingé proves weak convergence in a Hilbert space. FixLean proves the finite-dimensional case,
-  where weak and norm convergence coincide. The Hilbert-space version is future work.
-  The same holds for the viscosity theorem (Xu proves it in Hilbert space).
+* Maingé proves weak convergence in a Hilbert space. `inertial_km_converges` is the
+  finite-dimensional case (norm convergence); `inertial_km_weak_converges` is the Hilbert-space
+  version with `T_k ≡ T`. The viscosity theorem and the theorems of Janngam et al. and
+  Wattanataweekul et al. are still finite-dimensional only (their sources work in Hilbert space).
 * mathlib has neither a proximal operator nor the Baillon–Haddad theorem. The forward–backward
   results therefore take the gradient as a map `G` assumed `1/L`-co-coercive
   (`‖G x − G y‖² ≤ L⟪G x − G y, x − y⟫`) and the prox step as a nonexpansive map `P`. That fixed
@@ -131,6 +153,14 @@ lake env lean scripts/Axioms.lean
 'FixLean.zCondition_of_NST' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FixLean.zCondition_relaxed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FixLean.zCondition_proxGrad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixLean.WeakTendsto.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixLean.exists_weakTendsto_subseq_of_separable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixLean.exists_weakTendsto_subseq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixLean.opial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixLean.demiclosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixLean.km_weak_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixLean.inertial_km_weak_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixLean.weakTendsto_iff_tendsto_weakSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ## License

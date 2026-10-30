@@ -39,3 +39,11 @@ depend only on `propext`, `Classical.choice` and `Quot.sound`. -/
 #print axioms FixLean.zCondition_of_NST
 #print axioms FixLean.zCondition_relaxed
 #print axioms FixLean.zCondition_proxGrad
+#print axioms FixLean.WeakTendsto.bounded
+#print axioms FixLean.exists_weakTendsto_subseq_of_separable
+#print axioms FixLean.exists_weakTendsto_subseq
+#print axioms FixLean.opial
+#print axioms FixLean.demiclosed
+#print axioms FixLean.km_weak_converges
+#print axioms FixLean.inertial_km_weak_converges
+#print axioms FixLean.weakTendsto_iff_tendsto_weakSpace
