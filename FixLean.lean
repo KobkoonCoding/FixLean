@@ -19,3 +19,4 @@ import FixLean.Hilbert.Opial
 import FixLean.Hilbert.Demiclosed
 import FixLean.Hilbert.KMWeak
 import FixLean.Hilbert.InertialKMWeak
+import FixLean.Hilbert.WeakSpaceLink
