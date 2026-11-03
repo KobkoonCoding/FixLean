@@ -17,7 +17,8 @@ the source, the location, what was found, and whether it affects the result.
 - Effect: none. Both versions give `‖xₙ₊₁ − ă‖ ≤ ‖wₙ − ă‖` because `Tₙ` is nonexpansive and
   `ă ∈ Fix Tₙ`. The Lean proofs (`FixLean/IVMSPA.lean`, `FixLean/IVMSPAFamily.lean`) use the order of
   Algorithm 1.
-- Found by: statement review (re-confirmed in a second independent review, 3 Nov 2026; not yet independently checked), while reading the paper for formalization (30 Oct 2026).
+- Found by: statement review (re-confirmed in a second independent review, 3 Nov 2026), while reading the paper for formalization (30 Oct 2026).
+- Checked by: K. Janngam (co-author), 3 Nov 2026, against the published paper.
 
 ## 2. Wattanataweekul–Janngam–Suantai (2023), proof of Theorem 1, inequality (19)
 
@@ -66,8 +67,9 @@ the source, the location, what was found, and whether it affects the result.
   (bounds on `βₙ`). The label "(C2)" appears to be a mislabel of "(C1)".
 - Effect: none. Remark 3.2 is a comment on the convergence rate and is not used in Theorem 3.1;
   it is not formalized.
-- Found by: statement review (re-confirmed in a second independent review, 3 Nov 2026; not yet independently checked) (flagged as possible); confirmed against the PDF during
+- Found by: statement review (re-confirmed in a second independent review, 3 Nov 2026) (flagged as possible); confirmed against the PDF during
   formalization (30 Oct 2026).
+- Checked by: K. Janngam (co-author), 3 Nov 2026, against the published paper.
 
 ## 5. Janngam–Suantai–Cho–Kaewkhao–Wattanataweekul (2023), statement of Theorem 2
 
