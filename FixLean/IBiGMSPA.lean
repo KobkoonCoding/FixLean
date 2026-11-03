@@ -8,7 +8,7 @@ Source: K. Janngam, S. Suantai, Y. J. Cho, A. Kaewkhao, R. Wattanataweekul, *A N
 Viscosity Algorithm for Bilevel Optimization Problems Applied to Classification Problems*,
 Mathematics 11(14) (2023) 3241, https://doi.org/10.3390/math11143241, Theorem 2 and
 Algorithm 2 (IBiG-MSPA), with Proposition 1 (from S. Sabach, S. Shtern, SIAM J. Optim. 27
-(2017) 640–660; lemma number to be checked).
+(2017) 640–660, Proposition 3, Eq. (2.9)).
 
 The bilevel problem is `min ω(x)` subject to `x ∈ argmin (f + g)`. Algorithm 2 is Algorithm 1
 with `Tₙ = prox_{cₙ g}(I − cₙ∇f)` and `S = I − s∇ω`.
@@ -22,9 +22,8 @@ Modelling choices (mathlib has no proximal operator and no subdifferential calcu
   optimality condition of the proximal-gradient method, not formalized here);
 * `∇ω` is a map `Gω` satisfying the gradient inequality `ω x + ⟪Gω x, y − x⟫ ≤ ω y` and
   `σL/(σ+L) ‖x − y‖² + 1/(σ+L) ‖Gω x − Gω y‖² ≤ ⟪Gω x − Gω y, x − y⟫`. Both hold when `ω` is
-  `σ`-strongly convex and differentiable with `L`-Lipschitz gradient (Y. Nesterov,
-  *Introductory Lectures on Convex Optimization*, 2004, Theorem 2.1.12, to be checked); that
-  derivation is not formalized here.
+  `σ`-strongly convex and differentiable with `L`-Lipschitz gradient (a standard fact of
+  convex analysis); that derivation is not formalized here.
 -/
 
 open Filter Topology

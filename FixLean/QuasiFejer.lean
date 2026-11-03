@@ -8,9 +8,8 @@ import Mathlib.Tactic.Linarith
 
 If `a n ≥ 0` and `a (n+1) ≤ (1 + ε n) * a n + δ n` with `ε n, δ n ≥ 0` summable, then `a n`
 converges. This is the scalar core of quasi-Fejér monotonicity arguments
-(B. T. Polyak, *Introduction to Optimization*, Optimization Software, New York, 1987,
-Section 2.2 (lemmas on numerical sequences); deterministic case of Robbins–Siegmund (1971); see also P. L. Combettes, *Quasi-Fejérian analysis of some optimization
-algorithms*, Stud. Comput. Math. 8 (2001) 115–152).
+(H. H. Bauschke, P. L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert
+Spaces*, 2nd ed., Springer 2017, Lemma 5.31 with `β n = 0`).
 -/
 
 open Filter Topology Finset
@@ -67,8 +66,7 @@ lemma quasiFejer_bound {a ε δ : ℕ → ℝ} (ha : ∀ n, 0 ≤ a n) (hε : �
 /-- **Quasi-Fejér convergence lemma.** Let `a n ≥ 0`, `ε n ≥ 0`, `δ n ≥ 0` with `∑ ε n < ∞` and
 `∑ δ n < ∞`. If `a (n+1) ≤ (1 + ε n) * a n + δ n` for all `n`, then `(a n)` converges.
 
-Source: B. T. Polyak, *Introduction to Optimization* (1987), Section 2.2 (lemmas on numerical
-sequences); deterministic case of Robbins–Siegmund (1971). -/
+Source: Bauschke–Combettes (2017), Lemma 5.31 with `β n = 0`. -/
 theorem quasiFejer_converges {a ε δ : ℕ → ℝ} (ha : ∀ n, 0 ≤ a n) (hε : ∀ n, 0 ≤ ε n)
     (hεs : Summable ε) (hδ : ∀ n, 0 ≤ δ n) (hδs : Summable δ)
     (h : ∀ n, a (n + 1) ≤ (1 + ε n) * a n + δ n) :

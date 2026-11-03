@@ -14,9 +14,8 @@ point `q` of `T` with `⟪h q - q, p - q⟫ ≤ 0` for every fixed point `p` of 
 (that is, `q = P_{Fix T} (h q)`); uniqueness of such `q` is `viscosity_point_unique`.
 
 Source: H.-K. Xu, *Viscosity approximation methods for nonexpansive mappings*,
-J. Math. Anal. Appl. 298 (2004) 279–291, Theorem 2.2, with condition (iii) in the form
-`∑ |α (n+1) - α n| < ∞`; the method goes back to A. Moudafi, J. Math. Anal. Appl. 241 (2000)
-46–55 (citation to be verified). This file proves the finite-dimensional case.
+J. Math. Anal. Appl. 298 (2004) 279–291, Theorem 3.2, with the first branch of condition (H3),
+`∑ |α (n+1) - α n| < ∞`. This file proves the finite-dimensional case with `C = E`.
 -/
 
 open Filter Topology
@@ -149,9 +148,8 @@ where `α n ∈ [0, 1]`, `α n → 0`, `∑ α n = ∞` (stated as `¬ Summable 
 `∑ |α (n+1) - α n| < ∞`. Then `x n` converges to the fixed point `q` of `T` characterised by
 `⟪h q - q, p - q⟫ ≤ 0` for all fixed points `p`.
 
-Source: H.-K. Xu, J. Math. Anal. Appl. 298 (2004) 279–291, Theorem 2.2 (Hilbert-space version;
-here the finite-dimensional case, with `α n ∈ [0, 1]` in place of `(0, 1)`)
-(citation to be verified). -/
+Source: H.-K. Xu, J. Math. Anal. Appl. 298 (2004) 279–291, Theorem 3.2 (Hilbert-space version;
+here the finite-dimensional case with `C = E`, and `α n ∈ [0, 1]` in place of `(0, 1)`). -/
 theorem viscosity_converges {T h : E → E} (hT : ∀ x y, ‖T x - T y‖ ≤ ‖x - y‖)
     (hFix : ∃ p, T p = p) {k : ℝ} (hk0 : 0 ≤ k) (hk1 : k < 1)
     (hh : ∀ x y, ‖h x - h y‖ ≤ k * ‖x - y‖) {α : ℕ → ℝ} (hα0 : ∀ n, 0 ≤ α n)

@@ -14,8 +14,8 @@ finite-dimensional Bolzano–Weierstrass end is replaced by the demiclosedness p
 (`demiclosed`) and Opial's lemma (`opial`), applied to the shifted sequence `x (n+1)`.
 
 Source: P.-E. Maingé, *Convergence theorems for inertial KM-type algorithms*, J. Comput. Appl.
-Math. 219(1) (2008) 223–236, Section 3 (weak-convergence theorem for inertial KM with a family
-`(T_k)`; here `T_k ≡ T`; theorem number to be checked against the published paper).
+Math. 219 (2008) 223–236, Theorem 3.1 under condition (C2) (stated for a family `(T_k)`;
+here `T_k ≡ T`).
 Indices are shifted by one as in `inertial_km_converges`.
 -/
 

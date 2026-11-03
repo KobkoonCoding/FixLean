@@ -10,7 +10,7 @@ boundedness of the weakly convergent sequence from the Banach–Steinhaus theore
 Source: F. E. Browder, *Semicontractive and semiaccretive nonlinear mappings in Banach spaces*,
 Bull. Amer. Math. Soc. 74 (1968) 660–665; in the form of H. H. Bauschke, P. L. Combettes,
 *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, 2nd ed., Springer 2017,
-Corollary 4.28 (to be checked). The proof is the usual one through the identity
+Corollary 4.28; Browder's result is Theorem 3(a) there. The proof is the usual one through the identity
 `‖x n - T p‖² = ‖x n - p‖² + 2⟪x n - p, p - T p⟫ + ‖p - T p‖²`.
 -/
 

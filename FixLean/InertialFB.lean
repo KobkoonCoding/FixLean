@@ -34,7 +34,7 @@ The summability condition `∑ α n ‖x (n+1) - x n‖² < ∞` involves the it
 enforced by choosing `α n` online from the iterates, e.g. `α n ≤ ε n / ‖x (n+1) - x n‖²` with
 `∑ ε n < ∞`.
 
-This is a corollary of `inertial_km_converges` (adapted from Maingé 2008, Section 3) and
+This is a corollary of `inertial_km_converges` (Maingé 2008, Theorem 3.1 (C2), with `T_k ≡ T`) and
 `forwardBackward_nonexpansive`. -/
 theorem inertial_fb_converges {G P : E → E} {L γ : ℝ} (hL : 0 < L) (hγ0 : 0 ≤ γ)
     (hγL : γ ≤ 2 / L) (hG : ∀ x y, ‖G x - G y‖ ^ 2 ≤ L * ⟪G x - G y, x - y⟫)

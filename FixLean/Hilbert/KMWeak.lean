@@ -13,9 +13,9 @@ The proof is the standard one: Fejér monotonicity with respect to `Fix T`, asym
 `x n - T (x n) → 0`, the demiclosedness principle (`demiclosed`) and Opial's lemma (`opial`).
 
 Source: S. Reich, *Weak convergence theorems for nonexpansive mappings in Banach spaces*,
-J. Math. Anal. Appl. 67 (1979) 274–276 (Hilbert-space special case); see also H. H. Bauschke,
+J. Math. Anal. Appl. 67 (1979) 274–276, Theorem 2 (Hilbert-space special case); see also H. H. Bauschke,
 P. L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert Spaces*, 2nd ed.,
-Springer 2017, Theorem 5.15 (to be checked). Reich's theorem allows `∑ α n (1 - α n) = ∞`;
+Springer 2017, Theorem 5.15 (Groetsch). Reich's theorem allows `∑ α n (1 - α n) = ∞`;
 here we take the common special case `α n ∈ [a, 1 - a]`. No separability is assumed.
 -/
 

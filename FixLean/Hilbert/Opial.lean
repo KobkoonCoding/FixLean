@@ -9,10 +9,8 @@ Let `C` be a nonempty set and `x : ℕ → H` a sequence such that
 
 Then `x` converges weakly to a point of `C` (`opial`).
 
-Source: Z. Opial, *Weak convergence of the sequence of successive approximations for
-nonexpansive mappings*, Bull. Amer. Math. Soc. 73 (1967) 591–597; in the form of
-H. H. Bauschke, P. L. Combettes, *Convex Analysis and Monotone Operator Theory in Hilbert
-Spaces*, 2nd ed., Springer 2017, Lemma 2.47 (to be checked). No separability is assumed: weak
+Source: H. H. Bauschke, P. L. Combettes, *Convex Analysis and Monotone Operator Theory in
+Hilbert Spaces*, 2nd ed., Springer 2017, Lemma 2.47. No separability is assumed: weak
 sequential compactness (`exists_weakTendsto_subseq`) is proved for every real Hilbert space.
 -/
 

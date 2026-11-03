@@ -9,7 +9,7 @@ Let `a n ≥ 0` satisfy `a (n+1) ≤ (1 - γ n) * a n + γ n * b n + c n`, where
 `∑ γ n = ∞`, `limsup b n ≤ 0` and `c n ≥ 0` with `∑ c n < ∞`. Then `a n → 0`.
 
 Source: H.-K. Xu, *Iterative algorithms for nonlinear operators*, J. London Math. Soc. (2) 66
-(2002) 240–256, Lemma 2.5 (lemma number to be checked against the paper). It is the standard tool for strong convergence of viscosity and
+(2002) 240–256, Lemma 2.5. It is the standard tool for strong convergence of viscosity and
 Halpern-type iterations.
 -/
 
@@ -49,8 +49,7 @@ let `b` satisfy `limsup b n ≤ 0` (stated as: for every `ε > 0`, eventually `b
 `c n ≥ 0` with `∑ c n < ∞`. If `a (n+1) ≤ (1 - γ n) * a n + γ n * b n + c n` for all `n`, then
 `a n → 0`.
 
-Source: H.-K. Xu, J. London Math. Soc. (2) 66(1) (2002) 240–256, Lemma 2.5 (lemma number to be
-checked against the paper). -/
+Source: H.-K. Xu, J. London Math. Soc. (2) 66(1) (2002) 240–256, Lemma 2.5. -/
 theorem xu_lemma {a γ b c : ℕ → ℝ} (ha : ∀ n, 0 ≤ a n) (hγ0 : ∀ n, 0 ≤ γ n)
     (hγ1 : ∀ n, γ n ≤ 1) (hγs : ¬ Summable γ) (hb : ∀ ε > 0, ∀ᶠ n in atTop, b n ≤ ε)
     (hc0 : ∀ n, 0 ≤ c n) (hcs : Summable c)

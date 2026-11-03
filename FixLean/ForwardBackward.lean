@@ -16,8 +16,7 @@ Modelling choices (mathlib has neither a proximal operator nor the Baillon–Had
   (proximal maps of proper convex lsc functions are firmly nonexpansive, hence nonexpansive).
 
 Reference: H. H. Bauschke, P. L. Combettes, *Convex Analysis and Monotone Operator Theory in
-Hilbert Spaces*, 2nd ed., Springer 2017, Proposition 4.39 and Section 26.5
-(citation to be verified).
+Hilbert Spaces*, 2nd ed., Springer 2017, Proposition 4.39 and Section 26.5.
 -/
 
 open scoped RealInnerProductSpace
