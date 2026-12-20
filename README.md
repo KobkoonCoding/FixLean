@@ -163,6 +163,14 @@ lake env lean scripts/Axioms.lean
 'FixLean.weakTendsto_iff_tendsto_weakSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
+## Verification
+
+On 3 November 2026 K. Janngam, a co-author of all three source papers, checked every statement
+in the repository against its source, and every cited theorem and lemma number was checked
+against the original paper or book. Every result is checked by the Lean kernel: the repository
+contains no `sorry` and no added axioms, and the axiom check above shows that only Lean's three
+standard axioms are used.
+
 ## License
 
 Apache-2.0. Copyright 2026 Kobkoon Janngam.
